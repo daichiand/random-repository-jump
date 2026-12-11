@@ -1,0 +1,1102 @@
+{
+ "generatedAt": "2026-12-11T00:00:00Z",
+ "repos": [
+  {
+   "full_name": "scstraus/home-assistant-config",
+   "description": "My HomeAssistant Configuration (Home Assistant Supervised, Debian 10)",
+   "language": "JavaScript",
+   "stars": 313,
+   "pushed_at": "2026-08-21",
+   "license": null
+  },
+  {
+   "full_name": "andrewbranch/gatsby-remark-vscode",
+   "description": "Gatsby plugin to provide VS Code’s syntax highlighting to Markdown code fences",
+   "language": "JavaScript",
+   "stars": 293,
+   "pushed_at": "2024-02-29",
+   "license": "MIT"
+  },
+  {
+   "full_name": "johanbrandhorst/grpc-postgres",
+   "description": "An example repo of how I like to use postgres with gRPC",
+   "language": "Go",
+   "stars": 289,
+   "pushed_at": "2024-10-01",
+   "license": "MIT"
+  },
+  {
+   "full_name": "HKUSTCV/FSS-1000",
+   "description": "FSS-1000, A 1000-class Dataset For Few-shot Segmentation",
+   "language": "Python",
+   "stars": 283,
+   "pushed_at": "2020-12-16",
+   "license": null
+  },
+  {
+   "full_name": "JiaminRen/RandWireNN",
+   "description": "Pytorch Implementation of: \"Exploring Randomly Wired Neural Networks for Image Recognition\"",
+   "language": "Python",
+   "stars": 279,
+   "pushed_at": "2020-01-08",
+   "license": null
+  },
+  {
+   "full_name": "TimonVS/pr-labeler-action",
+   "description": "Automatically labels your PRs based on branch name patterns like feature/* or fix/*.",
+   "language": "TypeScript",
+   "stars": 257,
+   "pushed_at": "2024-02-13",
+   "license": "MIT"
+  },
+  {
+   "full_name": "WindSoilder/hors",
+   "description": "instant coding answers via the command line (howdoi in rust)",
+   "language": "Rust",
+   "stars": 248,
+   "pushed_at": "2024-04-05",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "SubMishMar/cam_lidar_calib",
+   "description": "3D-Lidar Camera Calibration using planar Point to to camera Plane Constraint",
+   "language": "C++",
+   "stars": 243,
+   "pushed_at": "2023-05-20",
+   "license": "BSD-2-Clause"
+  },
+  {
+   "full_name": "gsamokovarov/break",
+   "description": "Lightweight Ruby debugger! ⚡️",
+   "language": "Ruby",
+   "stars": 238,
+   "pushed_at": "2022-05-06",
+   "license": "MIT"
+  },
+  {
+   "full_name": "apache/casbin-spring-boot-starter",
+   "description": "Spring Boot 2.x & 3.x Starter for Casbin, see example at: https://github.com/jcasbin/casbin-spring-boot-example",
+   "language": "Java",
+   "stars": 237,
+   "pushed_at": "2026-05-15",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "internettrans/coexisting-angular-microfrontends",
+   "description": "Multiple angular applications, coexisting in one page via single-spa.",
+   "language": "TypeScript",
+   "stars": 236,
+   "pushed_at": "2024-03-22",
+   "license": "MIT"
+  },
+  {
+   "full_name": "vipstone/java-interview",
+   "description": "509 道 Java 面试题汇总与解析",
+   "language": "Java",
+   "stars": 236,
+   "pushed_at": "2022-12-16",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "smurphos/nemo_actions_and_cinnamon_scripts",
+   "description": "A collection of custom context menu items for the Nemo file manager, along with some miscellaneous feature scripts intended for the Cinnamon desktop environment.",
+   "language": "Shell",
+   "stars": 232,
+   "pushed_at": "2023-11-02",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "veek1130/vue-element-asyncLogin",
+   "description": "vue+element 的动态路由案例 https://BlueDancers.github.io/vue-element-asyncLogin/#/login",
+   "language": "JavaScript",
+   "stars": 222,
+   "pushed_at": "2023-11-10",
+   "license": "MIT"
+  },
+  {
+   "full_name": "eriklindernoren/Action-Recognition",
+   "description": "Exploration of different solutions to action recognition in video, using neural networks implemented in PyTorch.",
+   "language": "Python",
+   "stars": 202,
+   "pushed_at": "2019-12-17",
+   "license": null
+  },
+  {
+   "full_name": "pmjones/AutoRoute",
+   "description": "Automatically maps HTTP requests to PHP action classes.",
+   "language": "PHP",
+   "stars": 197,
+   "pushed_at": "2023-04-19",
+   "license": "MIT"
+  },
+  {
+   "full_name": "wpilibsuite/wpilib-docs",
+   "description": "Official WPILib Documentation powered by Read the Docs",
+   "language": "JavaScript",
+   "stars": 192,
+   "pushed_at": "2026-11-29",
+   "license": "その他"
+  },
+  {
+   "full_name": "Klerith/dart-basics",
+   "description": "Un repositorio con los ejercicios de reforzamiento de Dart para el curso de Flutter",
+   "language": "Dart",
+   "stars": 188,
+   "pushed_at": "2023-10-07",
+   "license": null
+  },
+  {
+   "full_name": "lightforever/mlcomp",
+   "description": "Distributed DAG (Directed acyclic graph) framework for machine learning with UI",
+   "language": "Python",
+   "stars": 187,
+   "pushed_at": "2020-04-10",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "chbrown/unmap",
+   "description": "Unpack a JavaScript Source Map back into filesystem structure",
+   "language": "JavaScript",
+   "stars": 186,
+   "pushed_at": "2020-10-09",
+   "license": null
+  },
+  {
+   "full_name": "pqhieu/jsis3d",
+   "description": "[CVPR'19] JSIS3D: Joint Semantic-Instance Segmentation of 3D Point Clouds",
+   "language": "Python",
+   "stars": 182,
+   "pushed_at": "2020-07-08",
+   "license": "MIT"
+  },
+  {
+   "full_name": "hulkhaugen/hass-bha-icons",
+   "description": "Additional icons for Home Assistant to accompany the MDI icons",
+   "language": "Python",
+   "stars": 181,
+   "pushed_at": "2026-01-05",
+   "license": null
+  },
+  {
+   "full_name": "Eitol/tobii_eye_tracker_linux_installer",
+   "description": "Installation and testing of tobii eye tracker in Ubuntu 18.10",
+   "language": "C",
+   "stars": 178,
+   "pushed_at": "2020-01-07",
+   "license": null
+  },
+  {
+   "full_name": "BenjaminDobler/ngtron",
+   "description": "Easily serve and build angular based electron applications",
+   "language": "TypeScript",
+   "stars": 172,
+   "pushed_at": "2023-01-07",
+   "license": "MIT"
+  },
+  {
+   "full_name": "onlyskin/kanjiapi.dev",
+   "description": "A modern JSON API for Kanji",
+   "language": "Python",
+   "stars": 169,
+   "pushed_at": "2026-10-22",
+   "license": "MIT"
+  },
+  {
+   "full_name": "yzhouas/PD-Denoising-pytorch",
+   "description": "Code of 'when AWGN-based Denoiser Meets Real Noises'",
+   "language": "Python",
+   "stars": 167,
+   "pushed_at": "2020-09-01",
+   "license": null
+  },
+  {
+   "full_name": "Lotharing/SDIMS",
+   "description": "毕业设计：进销存管理系统",
+   "language": "Java",
+   "stars": 164,
+   "pushed_at": "2023-08-21",
+   "license": "LGPL-2.1"
+  },
+  {
+   "full_name": "mathsman5133/coc.py",
+   "description": "Python API Wrapper for Clash of Clans.",
+   "language": "Python",
+   "stars": 155,
+   "pushed_at": "2026-11-28",
+   "license": "MIT"
+  },
+  {
+   "full_name": "svenhjol/Charm",
+   "description": "A Vanilla+ Minecraft mod inspired by Quark.",
+   "language": null,
+   "stars": 155,
+   "pushed_at": "2025-08-25",
+   "license": null
+  },
+  {
+   "full_name": "eidam/cf-workers-status-page",
+   "description": "Monitor your websites, showcase status including daily history, and get Slack/Telegram/Discord notification whenever your website status changes. Using Cloudflare Workers, CRON Triggers, and KV storage.",
+   "language": "JavaScript",
+   "stars": 2813,
+   "pushed_at": "2024-08-21",
+   "license": "MIT"
+  },
+  {
+   "full_name": "AmberELEC/AmberELEC",
+   "description": "Handheld firmware optimized for the Anbernic RG35, RG351P/M/V/MP, RG552, RG353P/M/V/PS/VS, RG503 and other compatible devices.",
+   "language": "Makefile",
+   "stars": 1209,
+   "pushed_at": "2026-12-10",
+   "license": "その他"
+  },
+  {
+   "full_name": "RUCAIBox/TextBox",
+   "description": "TextBox 2.0 is a text generation library with pre-trained language models",
+   "language": "Python",
+   "stars": 1091,
+   "pushed_at": "2023-07-27",
+   "license": "MIT"
+  },
+  {
+   "full_name": "paiml/practical-mlops-book",
+   "description": "[Book-2021] Practical MLOps O'Reilly Book",
+   "language": "Jupyter Notebook",
+   "stars": 992,
+   "pushed_at": "2026-11-28",
+   "license": null
+  },
+  {
+   "full_name": "khmyznikov/pwa-install",
+   "description": "Installation dialog for Progressive Web Application. Provides a more convenient user experience and fixes the lack of native dialogs in some browsers.",
+   "language": "TypeScript",
+   "stars": 991,
+   "pushed_at": "2026-09-14",
+   "license": "MIT"
+  },
+  {
+   "full_name": "yichya/luci-app-xray",
+   "description": "(Almost) full feature Xray client for OpenWrt",
+   "language": "JavaScript",
+   "stars": 902,
+   "pushed_at": "2026-09-22",
+   "license": "MPL-2.0"
+  },
+  {
+   "full_name": "yhilpisch/py4at",
+   "description": "Jupyter Notebooks and code for the book Python for Algorithmic Trading (O'Reilly) by Yves Hilpisch.",
+   "language": "Jupyter Notebook",
+   "stars": 860,
+   "pushed_at": "2023-10-09",
+   "license": "その他"
+  },
+  {
+   "full_name": "DevSrSouza/compose-icons",
+   "description": "Popular Open Source icon packs for Compose Multiplatform",
+   "language": "Kotlin",
+   "stars": 854,
+   "pushed_at": "2024-09-15",
+   "license": "MIT"
+  },
+  {
+   "full_name": "JustCoding-Hai/subtlechat",
+   "description": "微言聊天室是基于前后端分离，采用SpringBoot+Vue开发的网页版聊天室",
+   "language": "Java",
+   "stars": 845,
+   "pushed_at": "2023-04-06",
+   "license": null
+  },
+  {
+   "full_name": "a7650/vue3-draggable-resizable",
+   "description": "[Vue3 组件] 用于拖拽调整位置和大小的的组件，同时支持元素吸附对齐，实时参考线。",
+   "language": "TypeScript",
+   "stars": 753,
+   "pushed_at": "2023-02-11",
+   "license": "MIT"
+  },
+  {
+   "full_name": "danieladov/jellyfin-plugin-skin-manager",
+   "description": "Jellyfin Skin Manager is a plugin that helps you to download and install skins",
+   "language": "JavaScript",
+   "stars": 695,
+   "pushed_at": "2026-12-08",
+   "license": "MIT"
+  },
+  {
+   "full_name": "hexhacking/xDL",
+   "description": ":fire: xDL is an enhanced implementation of the Android DL series functions.",
+   "language": "C",
+   "stars": 667,
+   "pushed_at": "2026-11-04",
+   "license": "MIT"
+  },
+  {
+   "full_name": "tecoholic/ner-annotator",
+   "description": "Named Entity Recognition (NER) Annotation tool for SpaCy. Generates Traning Data as a JSON which can be readily used.",
+   "language": "Vue",
+   "stars": 595,
+   "pushed_at": "2025-03-03",
+   "license": "MIT"
+  },
+  {
+   "full_name": "django-crispy-forms/crispy-bootstrap5",
+   "description": "Bootstrap5 template pack for django-crispy-forms",
+   "language": "HTML",
+   "stars": 526,
+   "pushed_at": "2026-11-25",
+   "license": "MIT"
+  },
+  {
+   "full_name": "theBowja/genshin-db",
+   "description": "npm package with searching functions for Genshin Impact data of all in-game languages. Data parsed/organized directly from GenshinData repo.",
+   "language": "JavaScript",
+   "stars": 499,
+   "pushed_at": "2026-11-05",
+   "license": "MIT"
+  },
+  {
+   "full_name": "DevSrSouza/svg-to-compose",
+   "description": "Converts SVG and Android Vector Drawable in Compose Multiplatform source code",
+   "language": "Kotlin",
+   "stars": 470,
+   "pushed_at": "2024-09-15",
+   "license": "MIT"
+  },
+  {
+   "full_name": "pKrime/brignet",
+   "description": "Automatic rigging using neural network from RigNet",
+   "language": "Python",
+   "stars": 448,
+   "pushed_at": "2024-03-07",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "Cammin/LDtkToUnity",
+   "description": "Unity importer for the LDtk level editor",
+   "language": "C#",
+   "stars": 430,
+   "pushed_at": "2026-11-27",
+   "license": "MIT"
+  },
+  {
+   "full_name": "DanielChronlund/DCToolbox",
+   "description": "Tools for Microsoft cloud fans",
+   "language": "PowerShell",
+   "stars": 382,
+   "pushed_at": "2024-11-26",
+   "license": null
+  },
+  {
+   "full_name": "dertuxmalwieder/yaydl",
+   "description": "yet another youtube down loader (Git mirror)",
+   "language": "Rust",
+   "stars": 324,
+   "pushed_at": "2026-06-23",
+   "license": "その他"
+  },
+  {
+   "full_name": "CarlosDerSeher/snapclient",
+   "description": "Production-ready Snapcast client for ESP32. Reliable, synchronous multiroom audio playback.",
+   "language": "C",
+   "stars": 309,
+   "pushed_at": "2026-12-10",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "zhravan/github-readme-quotes",
+   "description": "Dynamic quote generator for your GitHub readmes | Give a poetic touch to readmes",
+   "language": "JavaScript",
+   "stars": 307,
+   "pushed_at": "2026-09-27",
+   "license": "MIT"
+  },
+  {
+   "full_name": "ydsf16/TinyGrapeKit",
+   "description": "A bunch of state estimation algorithms",
+   "language": "C++",
+   "stars": 298,
+   "pushed_at": "2024-05-18",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "finlab-python/finlab_crypto",
+   "description": "Documentation",
+   "language": "Python",
+   "stars": 293,
+   "pushed_at": "2026-09-24",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "jmorozov/awesome-java-backend-interview-rus",
+   "description": "Repository with java-backend interview questions and answers [RUS]",
+   "language": null,
+   "stars": 289,
+   "pushed_at": "2020-11-21",
+   "license": null
+  },
+  {
+   "full_name": "JustCoding-Hai/subtlechat-vue",
+   "description": "微言聊天室是基于前后端分离，采用SpringBoot+Vue开发的网页版聊天室。这是项目的前端vue工程源码",
+   "language": "JavaScript",
+   "stars": 249,
+   "pushed_at": "2022-10-14",
+   "license": null
+  },
+  {
+   "full_name": "mtolly/midiscript",
+   "description": "MIDI to/from a flexible plain text format.",
+   "language": "Haskell",
+   "stars": 21,
+   "pushed_at": "2016-06-29",
+   "license": null
+  },
+  {
+   "full_name": "Paratron/gamekit",
+   "description": "Minimal, Promise/A based HTML5 canvas game engine",
+   "language": "JavaScript",
+   "stars": 21,
+   "pushed_at": "2015-04-18",
+   "license": "その他"
+  },
+  {
+   "full_name": "CharlesHolbrow/monode",
+   "description": "Monome/Arc toolkit in node.js",
+   "language": "CoffeeScript",
+   "stars": 20,
+   "pushed_at": "2016-10-05",
+   "license": "MIT"
+  },
+  {
+   "full_name": "tjchaplin/mox",
+   "description": "A markdown javascript documentation generator",
+   "language": "JavaScript",
+   "stars": 20,
+   "pushed_at": "2015-01-28",
+   "license": null
+  },
+  {
+   "full_name": "antoviaque/certificate-generator",
+   "description": "Generate students certificate PDFs based on a SVG template, including a QR code to verify the certificate",
+   "language": "Python",
+   "stars": 20,
+   "pushed_at": "2013-08-16",
+   "license": "AGPL-3.0"
+  },
+  {
+   "full_name": "oneApple/MultiplyThreadServer",
+   "description": "线程池+epoll服务器",
+   "language": "C++",
+   "stars": 20,
+   "pushed_at": "2013-08-29",
+   "license": null
+  },
+  {
+   "full_name": "DerelictOrg/DerelictAL",
+   "description": "A dynamic binding to OpenAL for the D Programming Language.",
+   "language": "D",
+   "stars": 20,
+   "pushed_at": "2017-09-22",
+   "license": null
+  },
+  {
+   "full_name": "arturoc/ofxFBX",
+   "description": "openFrameworks fbx importer using autodesk FBX sdk 2013",
+   "language": "C++",
+   "stars": 19,
+   "pushed_at": "2013-08-16",
+   "license": null
+  },
+  {
+   "full_name": "junhe/chopper",
+   "description": "a tool to explore unexpected behaviors of file system.",
+   "language": "Python",
+   "stars": 19,
+   "pushed_at": "2017-01-11",
+   "license": "GPL-2.0"
+  },
+  {
+   "full_name": "lab2023/kamp2013",
+   "description": "Linux Yaz Kampı 2013 - Ruby / Rails Eğitim Konu Başlıkları",
+   "language": null,
+   "stars": 19,
+   "pushed_at": "2013-08-17",
+   "license": null
+  },
+  {
+   "full_name": "mikolalysenko/gl-render-text",
+   "description": "Renders text to a WebGL texture",
+   "language": "JavaScript",
+   "stars": 19,
+   "pushed_at": "2017-12-07",
+   "license": "MIT"
+  },
+  {
+   "full_name": "pgostation/HCX",
+   "description": "HCX can open HyperCard Stack in OSX",
+   "language": "Objective-C",
+   "stars": 19,
+   "pushed_at": "2013-08-16",
+   "license": null
+  },
+  {
+   "full_name": "dagolden/Class-Tiny",
+   "description": "minimalist class construction",
+   "language": "Perl",
+   "stars": 19,
+   "pushed_at": "2020-09-04",
+   "license": null
+  },
+  {
+   "full_name": "josephxsxn/moya",
+   "description": "Memcached on YARN",
+   "language": "Java",
+   "stars": 19,
+   "pushed_at": "2014-06-02",
+   "license": null
+  },
+  {
+   "full_name": "MuMuY66/InAppWebHTTPServer",
+   "description": "In iOS applications using Web HTTPServer within the data upload operation, the use of CocoaHTTPServer",
+   "language": "Objective-C",
+   "stars": 18,
+   "pushed_at": "2015-10-28",
+   "license": "BSD-3-Clause"
+  },
+  {
+   "full_name": "matthewbdaly/vagrant-php-dev-boilerplate",
+   "description": "A boilerplate Vagrant configuration for PHP development",
+   "language": "Shell",
+   "stars": 18,
+   "pushed_at": "2015-09-29",
+   "license": "GPL-2.0"
+  },
+  {
+   "full_name": "skymob/sensu-tutorial",
+   "description": "Velocity 2013",
+   "language": "Ruby",
+   "stars": 18,
+   "pushed_at": "2014-11-26",
+   "license": null
+  },
+  {
+   "full_name": "kciray8/CodePaster",
+   "description": "CodePaster is program to simple and quick copy/paste snippets of code and organize it",
+   "language": "C++",
+   "stars": 18,
+   "pushed_at": "2014-02-20",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "KubaSzostak/mapviewer",
+   "description": "Web based viewer for on-line maps (WMS, WMTS, ArcGIS, KML, ...)",
+   "language": "TypeScript",
+   "stars": 18,
+   "pushed_at": "2021-08-18",
+   "license": "MIT"
+  },
+  {
+   "full_name": "nox/shippai",
+   "description": "A Core Erlang transform to enhance match failures",
+   "language": "Erlang",
+   "stars": 18,
+   "pushed_at": "2014-08-23",
+   "license": "ISC"
+  },
+  {
+   "full_name": "huonw/spellck",
+   "description": "A spell-checker for Rust code.",
+   "language": "Rust",
+   "stars": 17,
+   "pushed_at": "2015-04-24",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "dret/lectures",
+   "description": "University courses and other presentations, mostly covering Web Architecture, REST, SOA, XML (XSLT/XSD), and similar stuff.",
+   "language": "HTML",
+   "stars": 17,
+   "pushed_at": "2026-12-02",
+   "license": "その他"
+  },
+  {
+   "full_name": "xiaojue/jbcms",
+   "description": "js build cms by nodejs",
+   "language": "JavaScript",
+   "stars": 17,
+   "pushed_at": "2013-08-23",
+   "license": "WTFPL"
+  },
+  {
+   "full_name": "neutrosolutions/worldcities",
+   "description": "Get Countires / Provinces / Regions / Cities with Location Map Coordinates (Longitude , Latitude)",
+   "language": null,
+   "stars": 17,
+   "pushed_at": "2016-02-16",
+   "license": null
+  },
+  {
+   "full_name": "aralejs/dnd",
+   "description": "Drag and Drop",
+   "language": "JavaScript",
+   "stars": 17,
+   "pushed_at": "2014-06-19",
+   "license": "MIT"
+  },
+  {
+   "full_name": "octopress/date-format",
+   "description": "Automatically adds variables with nicely formated dates and time tags to Jekyll posts and pages.",
+   "language": "HTML",
+   "stars": 17,
+   "pushed_at": "2020-08-31",
+   "license": "MIT"
+  },
+  {
+   "full_name": "leviathant/BossDR110",
+   "description": "An HTML5 & Javascript emulation of Roland's final analog drum machine",
+   "language": "HTML",
+   "stars": 16,
+   "pushed_at": "2026-08-25",
+   "license": "MIT"
+  },
+  {
+   "full_name": "tknerr/linus-kitchen",
+   "description": "An Ubuntu-based developer VM for hacking with Chef, Vagrant, Docker & Co",
+   "language": "Ruby",
+   "stars": 16,
+   "pushed_at": "2019-05-17",
+   "license": "MIT"
+  },
+  {
+   "full_name": "swrobel/spree_zero_stock_products",
+   "description": "📤 Restore show_zero_stock_products functionality in Spree 2.0+",
+   "language": "Ruby",
+   "stars": 16,
+   "pushed_at": "2016-04-12",
+   "license": "MIT"
+  },
+  {
+   "full_name": "jembi/openhim-core-js",
+   "description": "The Open Health Information Mediator core component. OpenHIM Support: Post your query on OpenHIE Discourse using the #openhim tag https://discourse.ohie.org/",
+   "language": "JavaScript",
+   "stars": 97,
+   "pushed_at": "2026-09-25",
+   "license": "MPL-2.0"
+  },
+  {
+   "full_name": "tomduncalf/ubermap",
+   "description": "No longer maintained, please see forks (linked). Ubermap is a script for Ableton Live to allow Push users to create custom parameter mappings for VST and AU plugins on the Push display.",
+   "language": "Python",
+   "stars": 96,
+   "pushed_at": "2023-02-05",
+   "license": null
+  },
+  {
+   "full_name": "cl-plus-ssl/cl-plus-ssl",
+   "description": "A Common Lisp interface to OpenSSL / LibreSSL",
+   "language": "Common Lisp",
+   "stars": 92,
+   "pushed_at": "2026-12-09",
+   "license": "その他"
+  },
+  {
+   "full_name": "FelgoSDK/FlappyBird",
+   "description": "This is the source code of Flappy Bird version created with Felgo. The game runs with Felgo on iOS, Android and on all desktop platforms.",
+   "language": "QML",
+   "stars": 92,
+   "pushed_at": "2019-02-21",
+   "license": "その他"
+  },
+  {
+   "full_name": "justanotherfoundry/freemix-glyphsapp",
+   "description": "Scripts to be used with the Glyphs font editor.",
+   "language": "Python",
+   "stars": 92,
+   "pushed_at": "2026-11-24",
+   "license": "GPL-2.0"
+  },
+  {
+   "full_name": "DaftMonk/mean-chat",
+   "description": "Simple Chat app using Socket.IO, MongoDB, Express, Angular, and NodeJS.",
+   "language": "JavaScript",
+   "stars": 88,
+   "pushed_at": "2016-05-09",
+   "license": null
+  },
+  {
+   "full_name": "octopress/deploy",
+   "description": "Deployment for Octopress and Jekyll blogs.",
+   "language": "Ruby",
+   "stars": 78,
+   "pushed_at": "2016-01-26",
+   "license": "MIT"
+  },
+  {
+   "full_name": "buvinghausen/SequentialGuid",
+   "description": "RFC 9562 compliant UUID generation for .NET — time-ordered UUIDv7 (millisecond) and UUIDv8 (tick precision), deterministic UUIDv5/v8 name-based, and random UUIDv4, all with SQL Server sort-order support and embedded timestamp extraction.",
+   "language": "C#",
+   "stars": 77,
+   "pushed_at": "2026-12-08",
+   "license": "MIT"
+  },
+  {
+   "full_name": "rocq-community/coqeal",
+   "description": "The Coq Effective Algebra Library [maintainers=@CohenCyril,@proux01]",
+   "language": "Rocq Prover",
+   "stars": 75,
+   "pushed_at": "2026-11-20",
+   "license": "その他"
+  },
+  {
+   "full_name": "joliss/node-walk-sync",
+   "description": "List directory contents recursively",
+   "language": "TypeScript",
+   "stars": 75,
+   "pushed_at": "2026-05-16",
+   "license": "MIT"
+  },
+  {
+   "full_name": "Kentzo/MikrotikScript",
+   "description": "Syntax highlighting and completions for the Mikrotik Scripting language for the Sublime Text editor",
+   "language": null,
+   "stars": 71,
+   "pushed_at": "2024-03-11",
+   "license": "MIT"
+  },
+  {
+   "full_name": "apifest/apifest-oauth20",
+   "description": "ApiFest OAuth 2.0 Server - API security. The ApiFest OAuth 2.0 Server Java implementation of OAuth 2.0 protocol",
+   "language": "Java",
+   "stars": 70,
+   "pushed_at": "2018-09-23",
+   "license": null
+  },
+  {
+   "full_name": "ajg/synth",
+   "description": "A Powerful C++ Templating Framework",
+   "language": "C++",
+   "stars": 68,
+   "pushed_at": "2018-03-15",
+   "license": "BSL-1.0"
+  },
+  {
+   "full_name": "Fanael/highlight-defined",
+   "description": "Highlight known Emacs Lisp symbols",
+   "language": "Emacs Lisp",
+   "stars": 68,
+   "pushed_at": "2021-04-11",
+   "license": null
+  },
+  {
+   "full_name": "purescript/purescript-foreign",
+   "description": "Library for dealing with foreign data (JavaScript objects) in PureScript",
+   "language": "PureScript",
+   "stars": 64,
+   "pushed_at": "2026-10-18",
+   "license": "BSD-3-Clause"
+  },
+  {
+   "full_name": "ripeworks/iro",
+   "description": "Color picker menu bar app for Mac OSX 10.9+",
+   "language": "Objective-C",
+   "stars": 64,
+   "pushed_at": "2015-03-12",
+   "license": "MIT"
+  },
+  {
+   "full_name": "php/pecl-search_engine-solr",
+   "description": "The Apache Solr PHP extension is an extremely fast, light-weight, feature-rich library that allows PHP applications to communicate easily and efficiently with Apache Solr server instances using an object-oriented API.",
+   "language": "C",
+   "stars": 63,
+   "pushed_at": "2026-12-02",
+   "license": "その他"
+  },
+  {
+   "full_name": "david-christiansen/idris-quickcheck",
+   "description": "A port of QuickCheck to Idris",
+   "language": "Idris",
+   "stars": 61,
+   "pushed_at": "2017-10-30",
+   "license": null
+  },
+  {
+   "full_name": "simpliflow/SFCountdownView",
+   "description": "A customizable countdown overlay UIView",
+   "language": "Objective-C",
+   "stars": 59,
+   "pushed_at": "2014-02-11",
+   "license": "MIT"
+  },
+  {
+   "full_name": "LukyVj/rainbow.js",
+   "description": "A jQuery library to manage gadients easily !",
+   "language": "CSS",
+   "stars": 59,
+   "pushed_at": "2014-10-02",
+   "license": null
+  },
+  {
+   "full_name": "c-cube/gen",
+   "description": "Simple, efficient iterators for OCaml",
+   "language": "OCaml",
+   "stars": 59,
+   "pushed_at": "2026-03-19",
+   "license": "BSD-2-Clause"
+  },
+  {
+   "full_name": "bsspirit/angular-basic",
+   "description": "Angularjs + Express3 + Bootstrap3",
+   "language": "JavaScript",
+   "stars": 58,
+   "pushed_at": "2014-02-10",
+   "license": null
+  },
+  {
+   "full_name": "xiatiansong/fileupload.sys",
+   "description": "文件上传和一些工具类",
+   "language": "Java",
+   "stars": 58,
+   "pushed_at": "2014-05-24",
+   "license": null
+  },
+  {
+   "full_name": "jandrewrfarrell/RUFUS",
+   "description": "RUFUS k-mer based genomic variant detection",
+   "language": "C++",
+   "stars": 56,
+   "pushed_at": "2026-01-05",
+   "license": null
+  },
+  {
+   "full_name": "bibanon/BASC-py4chan",
+   "description": "Python wrapper for 4chan API. The BA's vastly improved fork of Edgeworth's original.",
+   "language": "Python",
+   "stars": 56,
+   "pushed_at": "2023-03-31",
+   "license": "WTFPL"
+  },
+  {
+   "full_name": "gl-vis/gl-surface3d",
+   "description": "3D parametric surface visualization",
+   "language": "JavaScript",
+   "stars": 55,
+   "pushed_at": "2024-05-16",
+   "license": "MIT"
+  },
+  {
+   "full_name": "gunesmes/Translate-subtitles-with-AI",
+   "description": "CLI and package for flawless translation. Transitle is a AI-based subtitle translator. It allows you to translate subtitles in a directory flawlessly with your favorite translator. Translate bunch of subtitlesfrom original language to desired language. This gives you a AI-based translated subtitle.",
+   "language": "Python",
+   "stars": 54,
+   "pushed_at": "2024-10-29",
+   "license": "GPL-3.0"
+  },
+  {
+   "full_name": "jamesmontemagno/MyExpenses",
+   "description": "My Expenses Cross Platform Demo - VSToolBox",
+   "language": "C#",
+   "stars": 54,
+   "pushed_at": "2021-06-05",
+   "license": null
+  },
+  {
+   "full_name": "brainlabs/ci-gen",
+   "description": "Codeigniter 2.2.5 CRUD Code Generator With Bootstrap 3.3.5, parsley 2.1.2 validation, font-awesome v4.4, easy to use & very simple",
+   "language": "PHP",
+   "stars": 53,
+   "pushed_at": "2017-11-10",
+   "license": "その他"
+  },
+  {
+   "full_name": "rllm-org/rllm",
+   "description": "Democratizing Reinforcement Learning for LLMs",
+   "language": "Python",
+   "stars": 5943,
+   "pushed_at": "2026-12-01",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "any-listen/any-listen",
+   "description": "A cross-platform private music playback service",
+   "language": "TypeScript",
+   "stars": 5406,
+   "pushed_at": "2026-12-07",
+   "license": "その他"
+  },
+  {
+   "full_name": "winfunc/deepreasoning",
+   "description": "A high-performance LLM inference API and Chat UI that integrates DeepSeek R1's CoT reasoning traces with Anthropic Claude models.",
+   "language": "Rust",
+   "stars": 5349,
+   "pushed_at": "2025-10-07",
+   "license": "MIT"
+  },
+  {
+   "full_name": "jina-ai/node-DeepResearch",
+   "description": "Keep searching, reading webpages, reasoning until it finds the answer (or exceeding the token budget)",
+   "language": "TypeScript",
+   "stars": 5266,
+   "pushed_at": "2026-11-13",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "muyoou/st-memory-enhancement",
+   "description": "SillyTavern酒馆的长期记忆增强插件",
+   "language": "JavaScript",
+   "stars": 1565,
+   "pushed_at": "2026-12-09",
+   "license": null
+  },
+  {
+   "full_name": "jdx/hk",
+   "description": "git hooks and project lints",
+   "language": "Rust",
+   "stars": 1430,
+   "pushed_at": "2026-12-11",
+   "license": "MIT"
+  },
+  {
+   "full_name": "scottbez1/FaderBuddy",
+   "description": "Plug-and-play motorized faders for ESPHome and more",
+   "language": "C++",
+   "stars": 951,
+   "pushed_at": "2026-12-09",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "rekog-labs/MCP-Nest",
+   "description": "A NestJS module to effortlessly create Model Context Protocol (MCP) servers for exposing AI tools, resources, and prompts.",
+   "language": "TypeScript",
+   "stars": 737,
+   "pushed_at": "2026-12-07",
+   "license": "MIT"
+  },
+  {
+   "full_name": "DigitallyRefined/android-ip-camera",
+   "description": "Turn your Android device into a remote security IP camera",
+   "language": "Kotlin",
+   "stars": 594,
+   "pushed_at": "2026-12-11",
+   "license": "MIT"
+  },
+  {
+   "full_name": "RealCorebb/bbGesture",
+   "description": "A Gesture Sensor that works through objects.",
+   "language": "Python",
+   "stars": 582,
+   "pushed_at": "2026-01-07",
+   "license": null
+  },
+  {
+   "full_name": "taibeled/JetLagHideAndSeek",
+   "description": "Automatic map generation for Jet Lag The Game's Hide and Seek.",
+   "language": "TypeScript",
+   "stars": 544,
+   "pushed_at": "2026-08-28",
+   "license": "MIT"
+  },
+  {
+   "full_name": "xiaohajiayou/Leetcode-Mastery-Scheduler",
+   "description": "通过Anki Fsrs算法速成力扣：自动推荐题目，每日复习（支持导入外部题目：手撕、洛谷、codeforce、牛客、一题多解）。Master LeetCode via Anki Fsrs：auto-recommend problems, review daily.",
+   "language": "JavaScript",
+   "stars": 543,
+   "pushed_at": "2026-04-06",
+   "license": "MIT"
+  },
+  {
+   "full_name": "0ca/BoxPwnr",
+   "description": "A modular framework for benchmarking LLMs and agentic strategies on security challenges across HackTheBox, TryHackMe, PortSwigger Labs, Cybench, picoCTF and more.",
+   "language": "Python",
+   "stars": 474,
+   "pushed_at": "2026-07-24",
+   "license": "AGPL-3.0"
+  },
+  {
+   "full_name": "morrownr/rtw89",
+   "description": "Linux drivers for Realtek Wi-Fi 6/6E and Wi-Fi 7 adapters and cards",
+   "language": "C",
+   "stars": 458,
+   "pushed_at": "2026-11-09",
+   "license": null
+  },
+  {
+   "full_name": "seerr-team/mobile-app",
+   "description": "The mobile app for Seerr - An open-source media request and discovery manager for Jellyfin, Plex, and Emby.",
+   "language": "TypeScript",
+   "stars": 442,
+   "pushed_at": "2026-12-11",
+   "license": "MIT"
+  },
+  {
+   "full_name": "saccharomycetes/mllms_know",
+   "description": "[ICLR'25] Official code for the paper 'MLLMs Know Where to Look: Training-free Perception of Small Visual Details with Multimodal LLMs'",
+   "language": "Python",
+   "stars": 403,
+   "pushed_at": "2025-04-20",
+   "license": null
+  },
+  {
+   "full_name": "owndev/Open-WebUI-Functions",
+   "description": "Open-WebUI-Functions is a collection of custom pipelines, filters, and integrations designed to enhance Open WebUI. These functions enable seamless interactions with Azure AI, N8N, Google Gemini and other AI models, providing dynamic request handling, preprocessing, and automation.",
+   "language": "Python",
+   "stars": 397,
+   "pushed_at": "2026-10-11",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "OpenMOSS/SpeechGPT-2.0-preview",
+   "description": "A real-time spoken dialogue system for direct speech-to-speech interaction",
+   "language": "Python",
+   "stars": 376,
+   "pushed_at": "2025-01-27",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "LiveContainer/LiveExec32",
+   "description": "Run 32-bit binaries on 64-bit iOS by passing through syscalls",
+   "language": "Objective-C",
+   "stars": 353,
+   "pushed_at": "2026-11-20",
+   "license": "Apache-2.0"
+  },
+  {
+   "full_name": "Automata-Labs-team/code-sandbox-mcp",
+   "description": "An MCP server to create secure code sandbox environment for executing code within Docker containers. This MCP server provides AI applications with a safe and isolated environment for running code while maintaining security through containerization.",
+   "language": "Go",
+   "stars": 328,
+   "pushed_at": "2025-03-23",
+   "license": "MIT"
+  },
+  {
+   "full_name": "mlalma/kokoro-ios",
+   "description": "Kokoro TTS for iOS and macOSX",
+   "language": "Swift",
+   "stars": 300,
+   "pushed_at": "2026-01-10",
+   "license": "MIT"
+  },
+  {
+   "full_name": "DaInfernalCoder/perplexity-mcp",
+   "description": "A Model Context Protocol (MCP) server for research and documentation assistance using Perplexity AI. Won 1st @ Cline Hackathon",
+   "language": "JavaScript",
+   "stars": 297,
+   "pushed_at": "2025-11-01",
+   "license": "MIT"
+  },
+  {
+   "full_name": "medvejut/dotween-timeline",
+   "description": "Timeline component for DOTween Pro",
+   "language": "C#",
+   "stars": 279,
+   "pushed_at": "2026-08-01",
+   "license": "MIT"
+  },
+  {
+   "full_name": "CosminMihuMDC/KtorMonitor",
+   "description": "Powerful tool to monitor Ktor Client, OkHttp and http4k requests and responses, making it easier to debug and analyze network communication.",
+   "language": "Kotlin",
+   "stars": 259,
+   "pushed_at": "2026-11-22",
+   "license": "Apache-2.0"
+  }
+ ],
+ "_note": "手元で画面を確かめるためのサンプル。GitHubの検索APIで集めたもので、本番のpool.jsonの作り方とは違う。"
+}

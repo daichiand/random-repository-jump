@@ -1,0 +1,13 @@
+{
+  "name": "random-github-jump",
+  "version": "0.1.0",
+  "private": true,
+  "description": "公開GitHubリポジトリにランダムに出会うための静的サイトと、毎日の候補一覧づくり",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build-pool": "node scripts/build-pool.mjs",
+    "dev": "node dev/serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

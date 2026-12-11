@@ -1,0 +1,69 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { isValidFullName, githubUrl, normalizePool, Picker, formatDate } from "../site/picker.js";
+
+test("共有リンクの owner/repo は決まった文字だけ受け付ける", () => {
+  for (const ok of ["octocat/Hello-World", "a/b", "user_1/my.repo", "A-B/c_d.e-f"]) {
+    assert.equal(isValidFullName(ok), true, ok);
+  }
+  for (const ng of [
+    "", "octocat", "a/b/c", "../x", "a/..", "./b", "a/.", "a b/c", "a/<script>", "evil.com/x?y",
+    "a/b#c", "javascript:alert(1)", "https://evil.com/a", "a\\b/c", "a/b%2F", null, 3, "x".repeat(101) + "/a",
+  ]) {
+    assert.equal(isValidFullName(ng), false, String(ng));
+  }
+});
+
+test("URLは github.com のものだけを組み立てる", () => {
+  assert.equal(githubUrl("octocat/Hello-World"), "https://github.com/octocat/Hello-World");
+  assert.equal(githubUrl("evil.com/x?y"), null);
+  assert.equal(githubUrl("//evil.com/x"), null);
+});
+
+test("pool.json の不正な項目や重複は取り除く", () => {
+  const pool = normalizePool({
+    generatedAt: "2026-12-11T00:00:00Z",
+    repos: [
+      { full_name: "a/b", description: "x", stars: 3 },
+      { full_name: "A/B", description: "dup" },
+      { full_name: "../etc", description: "bad" },
+      { full_name: "c/d", description: 5, stars: "9" },
+      null,
+    ],
+  });
+  assert.equal(pool.repos.length, 2);
+  assert.deepEqual(pool.repos[1], { full_name: "c/d", description: "", language: null, stars: null, pushed_at: null, license: null });
+  assert.throws(() => normalizePool({}));
+});
+
+test("直近50件は再表示せず、見尽くしたら履歴をリセットして続ける", () => {
+  const repos = Array.from({ length: 60 }, (_, i) => ({ full_name: `o/r${i}` }));
+  const p = new Picker(repos);
+  const firstSixty = new Set();
+  for (let i = 0; i < 60; i++) firstSixty.add(p.next().full_name);
+  // 50件の履歴があるので、最初の50件の中に重複は出ない
+  const seq = [];
+  const p2 = new Picker(repos);
+  for (let i = 0; i < 51; i++) seq.push(p2.next().full_name);
+  assert.equal(new Set(seq.slice(0, 50)).size, 50);
+  // 51件目は直近50件のどれでもない
+  assert.equal(seq.slice(1, 50).includes(seq[50]), false);
+
+  const small = new Picker([{ full_name: "a/1" }, { full_name: "a/2" }, { full_name: "a/3" }]);
+  let prev = small.next().full_name;
+  for (let i = 0; i < 30; i++) {
+    const cur = small.next().full_name;
+    assert.notEqual(cur, prev, "同じものが2回続かない");
+    prev = cur;
+  }
+  const one = new Picker([{ full_name: "a/1" }]);
+  assert.equal(one.next().full_name, "a/1");
+  assert.equal(one.next().full_name, "a/1");
+  assert.equal(new Picker([]).next(), null);
+});
+
+test("日付の表示", () => {
+  assert.equal(formatDate("2025-04-01"), "2025年4月1日");
+  assert.equal(formatDate("2025-04-01T10:00:00Z"), "2025年4月1日");
+  assert.equal(formatDate("bad"), null);
+});

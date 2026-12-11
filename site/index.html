@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ランダムGitHubジャンプ</title>
+  <meta name="description" content="ボタンを押すと、GitHubの公開リポジトリが1つランダムに選ばれます。知らない誰かのリポジトリに出会うためのサイトです。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="intro">
+      <h1>ランダムGitHubジャンプ</h1>
+      <p class="tagline">知らない誰かのリポジトリに出会う</p>
+    </header>
+
+    <main class="stage">
+      <!-- カード。最初は隠しておく -->
+      <article id="card" class="card" hidden aria-live="polite" aria-labelledby="card-name">
+        <p class="card-owner" id="card-owner"></p>
+        <h2 class="card-name" id="card-name"></h2>
+        <p class="card-desc" id="card-desc"></p>
+        <dl class="card-meta" id="card-meta">
+          <div data-field="language"><dt>言語</dt><dd></dd></div>
+          <div data-field="stars"><dt>スター</dt><dd></dd></div>
+          <div data-field="pushed"><dt>最終更新</dt><dd></dd></div>
+          <div data-field="license"><dt>ライセンス</dt><dd></dd></div>
+        </dl>
+        <p class="card-note" id="card-note" hidden></p>
+      </article>
+
+      <!-- 読み込みに失敗したとき -->
+      <div id="error" class="error" hidden role="alert">
+        <p>候補の一覧を読み込めませんでした。</p>
+        <button type="button" id="retry" class="btn btn-secondary">もう一度読み込む</button>
+      </div>
+
+      <div class="actions">
+        <div id="card-actions" class="card-actions" hidden>
+          <a id="open" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHubで開く</a>
+          <button type="button" id="next" class="btn btn-secondary">次へ</button>
+          <button type="button" id="share" class="btn btn-secondary">共有</button>
+        </div>
+        <button type="button" id="jump" class="btn btn-jump" disabled>
+          <span class="dice" aria-hidden="true">🎲</span>
+          <span id="jump-label">準備中…</span>
+        </button>
+        <p id="toast" class="toast" role="status" aria-live="polite"></p>
+        <p class="hint">スペースキーでも次へ進めます</p>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p id="updated" class="updated"></p>
+      <p>表示されるリポジトリの内容は各作者のもので、安全は保証しません。コードを実行する前には中身を確認してください。</p>
+      <p>GitHub, Inc. とは関係のない個人の非公式サービスです。</p>
+    </footer>
+  </div>
+</body>
+</html>

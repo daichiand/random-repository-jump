@@ -1,0 +1,186 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1b1f24;
+  --muted: #57606a; /* 背景色に対して 5.6:1 以上 */
+  --border: #d0d7de;
+  --primary: #1a7f37; /* 白文字で 5.1:1 */
+  --primary-hover: #116329;
+  --focus: #0969da;
+  --chip: #eef1f4;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #9da7b3; /* 暗い背景に対して 6.2:1 以上 */
+    --border: #30363d;
+    --primary: #238636; /* 白文字で 4.6:1 */
+    --primary-hover: #2ea043;
+    --focus: #58a6ff;
+    --chip: #21262d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif;
+  line-height: 1.6;
+}
+
+[hidden] { display: none !important; }
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.intro { text-align: center; }
+.intro h1 { margin: 16px 0 4px; font-size: 1.6rem; }
+.tagline { margin: 0; color: var(--muted); }
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* カード */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.card.pop { animation: pop 0.25s ease-out; }
+@keyframes pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.card-owner { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.card-name { margin: 0 0 8px; font-size: 1.4rem; line-height: 1.3; }
+.card-desc { margin: 0 0 16px; }
+.card-note { margin: 12px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.card-meta > div {
+  display: flex;
+  gap: 6px;
+  background: var(--chip);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.9rem;
+}
+.card-meta dt { color: var(--muted); }
+.card-meta dd { margin: 0; }
+
+/* ボタン */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.card-actions .btn-primary { grid-column: 1 / -1; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.btn:disabled { cursor: progress; opacity: 0.7; }
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+.btn-jump {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  min-height: 64px;
+  font-size: 1.2rem;
+}
+.btn-jump:hover:not(:disabled) { background: var(--primary-hover); }
+.dice { display: inline-block; font-size: 1.4em; }
+.rolling .dice { animation: roll 0.25s linear; }
+@keyframes roll { to { transform: rotate(360deg); } }
+
+.toast { min-height: 1.6em; margin: 0; text-align: center; color: var(--muted); }
+.hint { margin: 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+.error {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.error p { margin: 0 0 12px; }
+
+.footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.footer p { margin: 4px 0; }
+
+/* スマホ: ボタンを親指の届く下側に置く */
+@media (max-width: 600px) {
+  .page { padding: 16px 12px; gap: 16px; }
+  .intro h1 { margin-top: 8px; }
+  .actions { margin-top: auto; }
+  .hint { display: none; }
+}
+
+/* キーボードのないタッチ端末ではスペースキーの案内を出さない */
+@media (hover: none) {
+  .hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.pop, .rolling .dice { animation: none; }
+}

@@ -1,0 +1,59 @@
+# 毎日1回、候補一覧（pool.json）を作り直して GitHub Pages に配置する。
+# 手動で動かすときは、リポジトリの Actions タブ → このワークフロー → Run workflow。
+name: 候補一覧を作って公開
+
+on:
+  schedule:
+    - cron: "17 18 * * *" # 毎日 18:17 UTC（日本時間 3:17）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - "config/**"
+      - ".github/workflows/update-pool.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: テスト
+        run: npm test
+
+      - name: 候補一覧を作る
+        env:
+          # Actions が自動で用意するトークン。1リポジトリあたり1時間1,000回まで使える
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-pool.mjs --out site/pool.json
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
