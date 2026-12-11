@@ -2,18 +2,42 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ランダムリポジトリジャンプ</title>
   <meta name="description" content="ボタンを押すと、GitHubの公開リポジトリや、リポジトリから公開されているサイトが1つランダムに選ばれます。知らない誰かの作ったものに出会うためのサイトです。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- 共有したときの見え方 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ランダムリポジトリジャンプ">
+  <meta property="og:title" content="ランダムリポジトリジャンプ">
+  <meta property="og:description" content="ボタンひとつで、知らない誰かのリポジトリや公開サイトに出会う。">
+  <meta property="og:url" content="https://daichiand.github.io/random-repository-jump/">
+  <meta property="og:image" content="https://daichiand.github.io/random-repository-jump/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ランダムリポジトリジャンプ。サイコロとリポジトリのカードの絵">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <div class="page">
     <header class="intro">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect x="6" y="6" width="52" height="52" rx="14" class="logo-face"/>
+        <circle cx="21" cy="21" r="5" class="logo-pip"/>
+        <circle cx="32" cy="32" r="5" class="logo-pip"/>
+        <circle cx="43" cy="43" r="5" class="logo-pip"/>
+      </svg>
       <h1>ランダムリポジトリジャンプ</h1>
       <p class="tagline">知らない誰かのリポジトリに出会う</p>
     </header>
@@ -31,16 +55,39 @@
     </fieldset>
 
     <main class="stage">
+      <!-- まだ何も選んでいないときの案内 -->
+      <div id="empty" class="empty">
+        <div class="deck" aria-hidden="true">
+          <span class="deck-card deck-card-3"></span>
+          <span class="deck-card deck-card-2"></span>
+          <span class="deck-card deck-card-1">
+            <span class="sk sk-short"></span>
+            <span class="sk sk-title"></span>
+            <span class="sk"></span>
+            <span class="sk sk-mid"></span>
+          </span>
+        </div>
+        <p class="empty-text" id="empty-text">ボタンを押すと、リポジトリを1つランダムに選びます</p>
+      </div>
+
       <!-- カード。最初は隠しておく -->
-      <article id="card" class="card" hidden aria-live="polite" aria-labelledby="card-name">
-        <p class="card-owner" id="card-owner"></p>
-        <h2 class="card-name" id="card-name"></h2>
+      <article id="card" class="card" hidden aria-live="polite" aria-labelledby="card-name" tabindex="-1">
+        <div class="card-head">
+          <span class="avatar" aria-hidden="true">
+            <span class="avatar-initial" id="card-initial"></span>
+            <img id="card-avatar" alt="" width="44" height="44" referrerpolicy="no-referrer" decoding="async" hidden>
+          </span>
+          <div class="card-title">
+            <p class="card-owner" id="card-owner"></p>
+            <h2 class="card-name" id="card-name"></h2>
+          </div>
+        </div>
         <p class="card-desc" id="card-desc"></p>
         <dl class="card-meta" id="card-meta">
-          <div data-field="language"><dt>言語</dt><dd></dd></div>
-          <div data-field="stars"><dt>スター</dt><dd></dd></div>
-          <div data-field="pushed"><dt>最終更新</dt><dd></dd></div>
-          <div data-field="license"><dt>ライセンス</dt><dd></dd></div>
+          <div data-field="language"><dt>言語</dt><dd><span class="lang-dot" id="lang-dot" aria-hidden="true"></span><span data-value></span></dd></div>
+          <div data-field="stars"><dt>スター</dt><dd><span data-value></span></dd></div>
+          <div data-field="pushed"><dt>最終更新</dt><dd><span data-value></span></dd></div>
+          <div data-field="license"><dt>ライセンス</dt><dd><span data-value></span></dd></div>
         </dl>
         <div class="card-site" id="card-site" hidden>
           <p class="card-site-label">公開サイト</p>
@@ -60,7 +107,7 @@
         <div id="card-actions" class="card-actions" hidden>
           <a id="open" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHubで開く</a>
           <a id="open-repo" class="btn btn-secondary btn-wide" target="_blank" rel="noopener noreferrer" hidden>リポジトリを見る</a>
-          <button type="button" id="next" class="btn btn-secondary">次へ</button>
+          <button type="button" id="next" class="btn btn-secondary"><span class="btn-icon" aria-hidden="true">🎲</span>次へ</button>
           <button type="button" id="share" class="btn btn-secondary">共有</button>
         </div>
         <button type="button" id="jump" class="btn btn-jump" disabled>
@@ -68,7 +115,7 @@
           <span id="jump-label">準備中…</span>
         </button>
         <p id="toast" class="toast" role="status" aria-live="polite"></p>
-        <p class="hint">スペースキーでも次へ進めます</p>
+        <p class="hint"><kbd>Space</kbd> キーでも次へ進めます</p>
       </div>
     </main>
 

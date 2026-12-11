@@ -156,3 +156,40 @@ export function formatDate(value) {
   if (!m) return null;
   return `${Number(m[1])}年${Number(m[2])}月${Number(m[3])}日`;
 }
+
+/** "2025-04-01" を「3か月前」のような言い方にする。読めなければ null。 */
+export function relativeTime(value, now = new Date()) {
+  const m = typeof value === "string" && /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  if (!m) return null;
+  const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  if (!Number.isFinite(t)) return null;
+  const days = Math.floor((now.getTime() - t) / 86_400_000);
+  if (days < 1) return "今日";
+  if (days < 2) return "昨日";
+  if (days < 30) return `${days}日前`;
+  if (days < 365) return `${Math.floor(days / 30)}か月前`;
+  return `${Math.floor(days / 365)}年前`;
+}
+
+// 言語の色（GitHub の linguist と同じ色）。ない言語は null（画面では灰色）。
+const LANGUAGE_COLORS = {
+  JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5", Java: "#b07219", Go: "#00ADD8",
+  Rust: "#dea584", C: "#555555", "C++": "#f34b7d", "C#": "#178600", Ruby: "#701516", PHP: "#4F5D95",
+  Swift: "#F05138", Kotlin: "#A97BFF", Dart: "#00B4AB", HTML: "#e34c26", CSS: "#563d7c", SCSS: "#c6538c",
+  Shell: "#89e051", Vue: "#41b883", Svelte: "#ff3e00", Astro: "#ff5a03", "Jupyter Notebook": "#DA5B0B",
+  Lua: "#000080", R: "#198CE7", Scala: "#c22d40", Haskell: "#5e5086", Elixir: "#6e4a7e",
+  "Objective-C": "#438eff", Zig: "#ec915c", Nix: "#7e7eff", Dockerfile: "#384d54", TeX: "#3D6117",
+  MATLAB: "#e16737", Perl: "#0298c3", Clojure: "#db5855", Elm: "#60B5CC", Julia: "#a270ba",
+  OCaml: "#ef7a08", Assembly: "#6E4C13", PowerShell: "#012456", Makefile: "#427819",
+  "Vim Script": "#199f4b", "Emacs Lisp": "#c065db", GDScript: "#355570", Solidity: "#AA6746", MDX: "#fcb32c",
+};
+
+export function languageColor(name) {
+  return (typeof name === "string" && Object.hasOwn(LANGUAGE_COLORS, name) && LANGUAGE_COLORS[name]) || null;
+}
+
+/** 所有者のアイコン画像のURL。形が不正なら null。 */
+export function avatarUrl(owner, size = 88) {
+  if (typeof owner !== "string" || !/^[A-Za-z0-9._-]{1,100}$/.test(owner) || owner === "." || owner === "..") return null;
+  return `https://avatars.githubusercontent.com/${encodeURIComponent(owner)}?s=${size}`;
+}

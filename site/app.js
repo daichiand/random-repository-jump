@@ -1,9 +1,25 @@
 // 画面の動き。GitHub APIは呼ばず、同じサイトに置いた pool.json だけを読む。
-import { normalizePool, Picker, githubUrl, isValidFullName, formatDate, normalizeSiteUrl, siteLabel } from "./picker.js";
+import {
+  normalizePool,
+  Picker,
+  githubUrl,
+  isValidFullName,
+  formatDate,
+  normalizeSiteUrl,
+  siteLabel,
+  relativeTime,
+  languageColor,
+  avatarUrl,
+} from "./picker.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
   card: $("card"),
+  empty: $("empty"),
+  emptyText: $("empty-text"),
+  avatar: $("card-avatar"),
+  initial: $("card-initial"),
+  langDot: $("lang-dot"),
   owner: $("card-owner"),
   name: $("card-name"),
   desc: $("card-desc"),
@@ -38,18 +54,23 @@ let toastTimer = null;
 
 function setLoading() {
   els.error.hidden = true;
+  els.empty.hidden = false;
+  document.body.classList.add("loading");
   els.jump.hidden = false;
   els.jump.disabled = true;
   els.jumpLabel.textContent = "準備中…";
 }
 
 function setReady() {
+  document.body.classList.remove("loading");
   els.jump.disabled = false;
   els.jumpLabel.textContent = "ランダムに飛ぶ";
 }
 
 function setError() {
   els.jump.hidden = true;
+  els.empty.hidden = true;
+  document.body.classList.remove("loading");
   els.error.hidden = false;
   els.retry.focus();
 }
@@ -60,11 +81,34 @@ function showToast(text) {
   toastTimer = setTimeout(() => (els.toast.textContent = ""), 3000);
 }
 
-function setMeta(field, value) {
+function setMeta(field, value, title = null) {
   const row = els.meta.querySelector(`[data-field="${field}"]`);
   row.hidden = value == null || value === "";
-  row.querySelector("dd").textContent = value == null ? "" : String(value);
+  row.querySelector("[data-value]").textContent = value == null ? "" : String(value);
+  if (title) row.title = title;
+  else row.removeAttribute("title");
 }
+
+/** 所有者のアイコン。読み込めるまでは頭文字を出しておく。 */
+function setAvatar(owner) {
+  els.initial.textContent = owner.slice(0, 1).toUpperCase();
+  els.avatar.hidden = true;
+  els.avatar.removeAttribute("src");
+  const url = avatarUrl(owner);
+  if (!url) return;
+  els.avatar.onload = () => {
+    if (els.avatar.getAttribute("src") === url) els.avatar.hidden = false;
+  };
+  els.avatar.onerror = () => {
+    els.avatar.hidden = true;
+  };
+  els.avatar.src = url;
+}
+
+const EMPTY_TEXT = {
+  repo: "ボタンを押すと、リポジトリを1つランダムに選びます",
+  site: "ボタンを押すと、リポジトリから公開されているサイトを1つランダムに選びます",
+};
 
 const NOTES = {
   nameOnly: "共有されたリポジトリです。今日の候補一覧にないため、名前だけを表示しています。",
@@ -84,9 +128,13 @@ function render(repo, { nameOnly = false, note = null } = {}) {
   els.name.textContent = name;
   els.desc.textContent = repo.description || "";
   els.desc.hidden = !repo.description;
+  setAvatar(owner);
   setMeta("language", repo.language);
+  const color = languageColor(repo.language);
+  els.langDot.style.backgroundColor = color || "";
+  els.langDot.classList.toggle("lang-dot-unknown", !color);
   setMeta("stars", repo.stars == null ? null : repo.stars.toLocaleString("ja-JP"));
-  setMeta("pushed", formatDate(repo.pushed_at));
+  setMeta("pushed", relativeTime(repo.pushed_at), formatDate(repo.pushed_at));
   setMeta("license", repo.license);
   const noteText = note || (nameOnly ? NOTES.nameOnly : siteUrl ? NOTES.site : "");
   els.note.hidden = !noteText;
@@ -111,9 +159,14 @@ function render(repo, { nameOnly = false, note = null } = {}) {
     els.openRepo.removeAttribute("href");
   }
 
+  const jumpHadFocus = document.activeElement === els.jump;
+  els.empty.hidden = true;
   els.card.hidden = false;
   els.cardActions.hidden = false;
   els.jump.hidden = true;
+  // 押したボタンが消えるので、読み上げとキーボード操作のためにカードへ移す
+  if (jumpHadFocus) els.card.focus({ preventScroll: true });
+  els.card.classList.remove("leaving");
   els.card.classList.remove("pop");
   void els.card.offsetWidth; // アニメーションをやり直す
   if (!reduceMotion) els.card.classList.add("pop");
@@ -127,6 +180,7 @@ function pickAndShow() {
   busy = true;
   const wait = reduceMotion ? 0 : ANIMATION_MS;
   document.body.classList.add("rolling");
+  if (!els.card.hidden && !reduceMotion) els.card.classList.add("leaving");
   setTimeout(() => {
     document.body.classList.remove("rolling");
     render(repo);
@@ -216,10 +270,12 @@ function setMode(next, { reset = true } = {}) {
   mode = next;
   const radio = document.querySelector(`input[name="mode"][value="${next}"]`);
   if (radio) radio.checked = true;
+  els.emptyText.textContent = EMPTY_TEXT[next];
   if (reset) {
     current = null;
     els.card.hidden = true;
     els.cardActions.hidden = true;
+    els.empty.hidden = false;
     els.jump.hidden = false;
   }
 }

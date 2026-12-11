@@ -108,3 +108,21 @@ test("pool.json の sites は形の正しいものだけを残し、古い形式
   ]);
   assert.deepEqual(normalizePool({ repos: [base] }).sites, []);
 });
+
+test("最終更新を「〜前」で表し、言語の色とアイコンのURLを返す", async () => {
+  const { relativeTime, languageColor, avatarUrl } = await import("../site/picker.js");
+  const now = new Date("2026-12-11T12:00:00Z");
+  assert.equal(relativeTime("2026-12-11", now), "今日");
+  assert.equal(relativeTime("2026-12-10", now), "昨日");
+  assert.equal(relativeTime("2026-12-01", now), "10日前");
+  assert.equal(relativeTime("2026-09-01", now), "3か月前");
+  assert.equal(relativeTime("2019-05-01", now), "7年前");
+  assert.equal(relativeTime("2027-01-01", now), "今日");
+  assert.equal(relativeTime("bad", now), null);
+  assert.equal(languageColor("Rust"), "#dea584");
+  assert.equal(languageColor("constructor"), null);
+  assert.equal(languageColor(null), null);
+  assert.equal(avatarUrl("octocat"), "https://avatars.githubusercontent.com/octocat?s=88");
+  assert.equal(avatarUrl("../x"), null);
+  assert.equal(avatarUrl(".."), null);
+});
