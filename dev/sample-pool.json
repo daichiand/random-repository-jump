@@ -1098,5 +1098,727 @@
    "license": "Apache-2.0"
   }
  ],
- "_note": "手元で画面を確かめるためのサンプル。GitHubの検索APIで集めたもので、本番のpool.jsonの作り方とは違う。"
+ "_note": "手元で画面を確かめるためのサンプル。GitHubの検索APIで集めたもので、本番のpool.jsonの作り方とは違う。 sites は検索APIで集めた、ホームページ欄に対象のホスティング先を持つ実在のリポジトリ（手元確認用。サイトが開けるかは未確認、題名なし）。",
+ "sites": [
+  {
+   "description": "Agency Landing Page. It is build on top of the React JS, with styled-components and GSAP for smooth scrolling animations. Create this awesome website in React by following the tutorial given in the readme file.",
+   "full_name": "codebucks27/Agency-website",
+   "language": "JavaScript",
+   "license": null,
+   "pushed_at": "2026-11-15",
+   "stars": 250,
+   "site_url": "https://agency-website-eta.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Fast & Lightweight Zola Theme",
+   "full_name": "Jieiku/abridge",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-07",
+   "stars": 243,
+   "site_url": "https://abridge.pages.dev/",
+   "site_title": null
+  },
+  {
+   "description": "The BackDoor of HIPHP gives you the power to control websites based on PHP using HTTP/HTTPS protocol. By sending files, tokens and commands through port 80's POST/GET method, users can access a range of activities such as downloading and editing files. It also allows for connecting to Tor networks …",
+   "full_name": "yasserbdj96/hiphp",
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-11-24",
+   "stars": 226,
+   "site_url": "https://yasserbdj96.github.io/hiphp",
+   "site_title": null
+  },
+  {
+   "description": "🪼Cially is a powerful, open-source dashboard designed to provide in-depth insights, real-time analytics, and detailed statistics for your Discord server. Monitor member activity, track engagement trends, and make data-driven decisions with ease.",
+   "full_name": "cially/cially",
+   "language": "TypeScript",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-11",
+   "stars": 217,
+   "site_url": "https://cially.github.io/website/",
+   "site_title": null
+  },
+  {
+   "description": "A collection of exercises for practicing what is taught in Tobira: Gateway to Advanced Japanese.",
+   "full_name": "SethClydesdale/tobira-study-resources",
+   "language": "HTML",
+   "license": "MIT",
+   "pushed_at": "2026-12-03",
+   "stars": 132,
+   "site_url": "https://sethclydesdale.github.io/tobira-study-resources/",
+   "site_title": null
+  },
+  {
+   "description": "A curated collection of battle-tested prompts for agentic coding - Browse, copy, and install as Claude Code skills",
+   "full_name": "Dicklesworthstone/jeffreysprompts.com",
+   "language": "TypeScript",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-09",
+   "stars": 121,
+   "site_url": "https://jeffreyspromptscom.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Free subdomains is a collection of websites that provide subdomains for you to host your project for free!",
+   "full_name": "lukemccrea/FreeSubdomains",
+   "language": null,
+   "license": "MIT",
+   "pushed_at": "2026-12-07",
+   "stars": 107,
+   "site_url": "https://lukemccrea.github.io/FreeSubdomains/",
+   "site_title": null
+  },
+  {
+   "description": "💓 Today's Trending Values for EDM Production",
+   "full_name": "sergree/whatbpm",
+   "language": "Rust",
+   "license": "Apache-2.0",
+   "pushed_at": "2026-12-11",
+   "stars": 104,
+   "site_url": "https://sergree.github.io/whatbpm/",
+   "site_title": null
+  },
+  {
+   "description": "OpenTune Official Website",
+   "full_name": "Arturo254/OpenTune-Web",
+   "language": "HTML",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-11-22",
+   "stars": 102,
+   "site_url": "https://opentune.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "Modern Portfolio using Next.js and Framer Motion.",
+   "full_name": "sanidhyy/modern-portfolio",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 300,
+   "site_url": "https://awersome-portfolio.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "A portfolio drawn by hand: ink frames, hand lettering, live numbers and seven animated worlds to pick from (fox, cat, lion, owl, bear, penguin, tortoise), each by day and by night. Next.js, plain CSS, yours to take.",
+   "full_name": "umutxyp/Personal-Website",
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-11-21",
+   "stars": 284,
+   "site_url": "https://umutbayraktar.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Official Astro theme portfolio template built with React, TypeScript & Tailwind CSS. Handcrafted with Figma.",
+   "full_name": "Gothsec/dark-minimal",
+   "language": "Astro",
+   "license": "MIT",
+   "pushed_at": "2026-11-29",
+   "stars": 277,
+   "site_url": "https://darkminimal.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "This repository aims to collect portfolios and their repositories from developers around the world.",
+   "full_name": "Kiran1689/Awesome-Dev-Portfolios",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-15",
+   "stars": 274,
+   "site_url": "https://awesome-dev-portfolios.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Awesome porfolio design for developers or designers, with easy configuration. Inspired by a code editor and with a snake game on homepage.",
+   "full_name": "alexdeploy/developer-portfolio-v2",
+   "language": "Vue",
+   "license": "MIT",
+   "pushed_at": "2026-12-04",
+   "stars": 270,
+   "site_url": "https://developer-portfolio-v2.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "Adritian - High performance Hugo Theme for Personal Websites. With job experience, portfolio, dark/light theme, blog, multi-language and best frontend practices out of the box.",
+   "full_name": "zetxek/adritian-free-hugo-theme",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 228,
+   "site_url": "https://adritian-demo.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Get inspired to make your GitHub Profile stand out! Check out our gallery of Impressive Profile READMEs and take your profile to the next level.",
+   "full_name": "roypriyanshu02/awesome-github-profile-readme",
+   "language": "JavaScript",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-11",
+   "stars": 200,
+   "site_url": "https://roypriyanshu02.github.io/awesome-github-profile-readme/",
+   "site_title": null
+  },
+  {
+   "description": "Free React + TypeScript + Material-UI developer portfolio template you can fork and deploy to GitHub Pages",
+   "full_name": "p32929/portfolio-v2",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-18",
+   "stars": 200,
+   "site_url": "https://p32929.github.io/portfolio-v2/",
+   "site_title": null
+  },
+  {
+   "description": "Portfolio of Achyuth KP, Software Engineer. React and TypeScript, with hands-on demos of banking controls: a maker-checker approval flow and a working RFC 6238 TOTP generator.",
+   "full_name": "achyuthkp27/Portfolio",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-04",
+   "stars": 178,
+   "site_url": "https://achyuthkp27.github.io/Portfolio/",
+   "site_title": null
+  },
+  {
+   "description": "Interactive 3D Portfolio Website with Next.js, Three.js & Tailwind CSS | Checkout the tutorial link ⚡",
+   "full_name": "codebucks27/Nextjs-Creative-Portfolio-Starter-Code-Files",
+   "language": "JavaScript",
+   "license": null,
+   "pushed_at": "2026-11-15",
+   "stars": 158,
+   "site_url": "https://next-js-creative-portfolio-website.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Portfolio page with Jiří Hofman's hobby projects. Can be used as a template for other GitHub users. Using Next.js 16 with App router and Tailwind CSS.",
+   "full_name": "jirihofman/portfolio",
+   "language": "JavaScript",
+   "license": null,
+   "pushed_at": "2026-12-08",
+   "stars": 158,
+   "site_url": "https://portfolio-jirihofman.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Simple Coding Time Tracker in Visual Studio Code",
+   "full_name": "twentyTwo/vsc-ext-coding-time-tracker",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-09",
+   "stars": 155,
+   "site_url": "https://twentytwo.github.io/vsc-ext-coding-time-tracker",
+   "site_title": null
+  },
+  {
+   "description": "Minimalistic Art showcase built with Astro and connected with Notion API",
+   "full_name": "EmaSuriano/astro-art-portfolio",
+   "language": "Astro",
+   "license": null,
+   "pushed_at": "2026-12-08",
+   "stars": 134,
+   "site_url": "https://astro-art-portfolio.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "JayantGoel001's profile with 132 stars ⭐ and 119 forks 🎉.",
+   "full_name": "JayantGoel001/JayantGoel001",
+   "language": null,
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 132,
+   "site_url": "https://jayantgoel001.github.io/",
+   "site_title": null
+  },
+  {
+   "description": "Modern & Minimalist Next.js Portfolio.",
+   "full_name": "sanidhyy/next-portfolio",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 132,
+   "site_url": "https://portfolionext-js.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "My personal portfolio website showcasing my projects, skills, and professional experience.",
+   "full_name": "heisallaki/Portfolio",
+   "language": "HTML",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-03",
+   "stars": 121,
+   "site_url": "https://heisallaki.github.io/Portfolio/",
+   "site_title": null
+  },
+  {
+   "description": "ONLINE PORTFOLIO FOR DEVELOPERS",
+   "full_name": "Roshankrsoni/Roshankrsoni.github.io",
+   "language": "TypeScript",
+   "license": null,
+   "pushed_at": "2026-11-04",
+   "stars": 120,
+   "site_url": "https://roshankrsoni.github.io/",
+   "site_title": null
+  },
+  {
+   "description": "Build a Stunning portfolio with React JS and framer-motion. This portfolio is created using framer-motion for cool transitions and animation. If you want to learn how to create this portfolio then you can follow below tutorial link in the ReadMe",
+   "full_name": "codebucks27/React-Portfolio-starter-code-files",
+   "language": "JavaScript",
+   "license": null,
+   "pushed_at": "2026-11-15",
+   "stars": 115,
+   "site_url": "https://react-portfolio-sigma.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Self-hosted finance that keeps the books for you: one sentence becomes journal entries, bank reconciliation and a closed month. Every figure comes from deterministic code, never the model.",
+   "full_name": "badhope/moneyhelper",
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-12-06",
+   "stars": 113,
+   "site_url": "https://badhope.github.io/moneyhelper/",
+   "site_title": null
+  },
+  {
+   "description": "My personal portfolio website built using Next.js, Tailwind CSS and Framer-motion.",
+   "full_name": "Skolaczk/Portfolio",
+   "language": "TypeScript",
+   "license": null,
+   "pushed_at": "2026-11-29",
+   "stars": 111,
+   "site_url": "https://michalskolak.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Three runnable AI engineering projects: traceable RAG, prompt evaluation, guarded NL2SQL. 三个可运行的 AI 工程项目：可追溯 RAG、提示词评测与受守护的 NL2SQL。",
+   "full_name": "8hjkkwikl8/ai-portfolio",
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-11-19",
+   "stars": 106,
+   "site_url": "https://8hjkkwikl8.github.io/ai-portfolio/",
+   "site_title": null
+  },
+  {
+   "description": "200 curated TypeScript challenges with fully-commented, idiomatic solutions - interview prep, portfolio-ready, includes demo, tests, and CI.",
+   "full_name": "md-abu-kayser/professional-typescript-showcase",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-03",
+   "stars": 105,
+   "site_url": "https://professional-typescript-showcase.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "My Portfolio site using Material Design. [Mobile First Layout I Fully Responsive]",
+   "full_name": "PtPrashantTripathi/ptprashanttripathi.github.io",
+   "language": "CSS",
+   "license": "MIT",
+   "pushed_at": "2026-12-01",
+   "stars": 100,
+   "site_url": "https://ptprashanttripathi.github.io/",
+   "site_title": null
+  },
+  {
+   "description": "코딩 몰라도 화면에서 바로 고쳐 만드는 포트폴리오 웹사이트 템플릿 (Next.js 16)",
+   "full_name": "Mrbaeksang/my-site-template",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-06",
+   "stars": 96,
+   "site_url": "https://my-site-template.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "A flexible, responsive Jekyll theme for blogs, portfolios and personal sites, ready for GitHub Pages.",
+   "full_name": "dieghernan/chulapa",
+   "language": "SCSS",
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 92,
+   "site_url": "https://dieghernan.github.io/chulapa/",
+   "site_title": null
+  },
+  {
+   "description": "Write in Ghost. Publish a free blog on GitHub Pages. No paid hosting. Set up in minutes.",
+   "full_name": "paladini/ghost-on-github-pages",
+   "language": "Shell",
+   "license": "MIT",
+   "pushed_at": "2026-11-16",
+   "stars": 491,
+   "site_url": "https://paladini.github.io/ghost-on-github-pages-demo/",
+   "site_title": null
+  },
+  {
+   "description": "Static web template for academics/research groups",
+   "full_name": "sbryngelson/academic-website-template",
+   "language": "SCSS",
+   "license": "MIT",
+   "pushed_at": "2026-12-02",
+   "stars": 406,
+   "site_url": "https://sbryngelson.github.io/academic-website-template/",
+   "site_title": null
+  },
+  {
+   "description": "A free UI toolkit based on some common libraries for building beautiful responsive website, compatible with Bootstrap v5.",
+   "full_name": "xizon/uix-kit",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-30",
+   "stars": 403,
+   "site_url": "https://xizon.github.io/uix-kit/examples/",
+   "site_title": null
+  },
+  {
+   "description": "AI 参考图库中文版｜服装（写实 1,407 套／动画 1,320 套）、脸型 1,499 张、姿势线稿与深度图各 1,439 张、二次元 843 条目。面向 AI 绘画、角色设计与漫剧分镜，支持中文检索、多视角浏览、图片复制与下载。开源静态站点，保留原始来源及使用条件。",
+   "full_name": "Deeyu/ai-costume-gallery-zh",
+   "language": "HTML",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-11-05",
+   "stars": 282,
+   "site_url": "https://deeyu.github.io/ai-costume-gallery-zh/",
+   "site_title": null
+  },
+  {
+   "description": "A flexible and feature-rich Astro theme for developers and creators.",
+   "full_name": "lin-stephanie/astro-antfustyle-theme",
+   "language": "Astro",
+   "license": "MIT",
+   "pushed_at": "2026-12-07",
+   "stars": 279,
+   "site_url": "https://astro-antfustyle-theme.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "An accessible Zola theme with search, multi-language support, optional JavaScript, a perfect Lighthouse score, and comprehensive documentation. Crafted for personal websites and blogs.",
+   "full_name": "welpo/tabi",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-02",
+   "stars": 277,
+   "site_url": "https://welpo.github.io/tabi/",
+   "site_title": null
+  },
+  {
+   "description": "A Typst-friendly static Zettelkästen site generator.",
+   "full_name": "kodama-community/kodama",
+   "language": "Rust",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-12-07",
+   "stars": 232,
+   "site_url": "https://kodama-community.github.io/",
+   "site_title": null
+  },
+  {
+   "description": "A Zola theme embracing minimalism, focusing on clean CSS while steering clear of resource-heavy JavaScript. Immerse yourself in a seamless user experience, powered by lightning-fast load times. ⚡",
+   "full_name": "Speyll/anemone",
+   "language": "HTML",
+   "license": "GPL-3.0",
+   "pushed_at": "2026-11-01",
+   "stars": 227,
+   "site_url": "https://anemone.pages.dev/",
+   "site_title": null
+  },
+  {
+   "description": "Publish HTML, Markdown and static mini apps to shareable Cloudflare Pages URLs from the terminal or coding agents.",
+   "full_name": "Amal-David/pagecast",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-10-28",
+   "stars": 192,
+   "site_url": "https://pagecasthq.pages.dev/",
+   "site_title": null
+  },
+  {
+   "description": "Open one URL in Firefox, Chromium, Epiphany and more side by side, each a real browser in its own Linux VM running in WebAssembly in your tab. A static page, no server.",
+   "full_name": "michidk/sidebyside",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "pushed_at": "2026-11-29",
+   "stars": 181,
+   "site_url": "https://michidk.github.io/sidebyside/",
+   "site_title": null
+  },
+  {
+   "description": "Massively theme for Hugo static site generator",
+   "full_name": "curtiscde/hugo-theme-massively",
+   "language": "SCSS",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-05",
+   "stars": 168,
+   "site_url": "https://hugo-theme-massively.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "Responsive HTML/CSS/JS resume and portfolio template for GitHub Pages, personal sites, and developer landing pages.",
+   "full_name": "happysnaker/Resume",
+   "language": "CSS",
+   "license": "MIT",
+   "pushed_at": "2026-12-07",
+   "stars": 167,
+   "site_url": "https://happysnaker.github.io/Resume/",
+   "site_title": null
+  },
+  {
+   "description": "一个字的一生 —— 简体 · 繁体 · 小篆 · 甲骨文：形音义族四维对照（10249 小篆 / 1425 甲骨文 / 9815 条《说文》 / 中古音 / 上古音 / 谐声系列）",
+   "full_name": "Ivan666jjj/yigezi",
+   "language": "HTML",
+   "license": "MIT",
+   "pushed_at": "2026-12-10",
+   "stars": 149,
+   "site_url": "https://ivan666jjj.github.io/yigezi/",
+   "site_title": null
+  },
+  {
+   "description": "Grabarz & Partner Boilerplate is a professional front-end template for building fast, robust, and adaptable web apps or sites with vuejs.",
+   "full_name": "GrabarzUndPartner/gp-vue-boilerplate",
+   "language": "Vue",
+   "license": "MIT",
+   "pushed_at": "2026-12-09",
+   "stars": 128,
+   "site_url": "https://grabarzundpartner.github.io/gp-vue-boilerplate/",
+   "site_title": null
+  },
+  {
+   "description": "A Svelte 5 component library for customizable websites and apps, with scoped CSS and source you can own. Discord: https://discord.gg/JpgQRTUsVS",
+   "full_name": "feuersteiner/bref-ui",
+   "language": "Svelte",
+   "license": "MIT",
+   "pushed_at": "2026-12-09",
+   "stars": 117,
+   "site_url": "https://feuersteiner.github.io/bref-ui/",
+   "site_title": null
+  },
+  {
+   "description": "CS × CE × EE 技能树（计算机与电子电气技能树）：把计算机科学、计算机工程、电子电气及其数学物理基础做成能点亮的技能树，228 个技能、319 条必须前置，附课程证据、中英学习路线、练习和知识导览。纯静态网页，离线可用。Skill tree for CS, CE and EE with evidence-backed prerequisites, bilingual learning routes, exercises and knowledge maps.",
+   "full_name": "zeroa234/cs-math-skill-tree",
+   "language": "HTML",
+   "license": "MIT",
+   "pushed_at": "2026-11-22",
+   "stars": 115,
+   "site_url": "https://zeroa234.github.io/cs-math-skill-tree/",
+   "site_title": null
+  },
+  {
+   "description": "The static-site blog template using astro and typst",
+   "full_name": "Myriad-Dreamin/tylant",
+   "language": "TypeScript",
+   "license": "Apache-2.0",
+   "pushed_at": "2026-10-07",
+   "stars": 107,
+   "site_url": "https://myriad-dreamin.github.io/tylant/",
+   "site_title": null
+  },
+  {
+   "description": "A small application with no dependencies to expose a local folder as an HTTP server. It includes a file explorer and a Markdown renderer.",
+   "full_name": "patrickdappollonio/http-server",
+   "language": "CSS",
+   "license": "MIT",
+   "pushed_at": "2026-12-04",
+   "stars": 101,
+   "site_url": "https://patrickdappollonio.github.io/http-server-testing-page/",
+   "site_title": null
+  },
+  {
+   "description": "A lightweight static file server for development",
+   "full_name": "trikko/websitino",
+   "language": "D",
+   "license": "MIT",
+   "pushed_at": "2026-10-25",
+   "stars": 98,
+   "site_url": "https://trikko.github.io/websitino/",
+   "site_title": null
+  },
+  {
+   "description": "吟诗：给古诗自动注上拼音的诗词阅读器。宣纸水墨风设计，接入海量古诗词库，可按诗名、诗人、诗句搜索；支持横排、竖排、田字格三种版式，多音字按统编语文教材读音校正，也可点字改音，并可切换吟诵旧读；附带遮字背诵、飞花令、今日一诗，一键打印、导出图片、复制带拼音文本。适合孩子学古诗、家长辅导和课堂教学，手机电脑都能用。",
+   "full_name": "TTNAN/yinshi",
+   "language": "Python",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-12-05",
+   "stars": 95,
+   "site_url": "https://ttnan.github.io/yinshi/",
+   "site_title": null
+  },
+  {
+   "description": "Turn your Android phone into a real static web server. Go engine, Termux, Reverse Proxy,one-tap ZIP import, LAN + Cloudflare Tunnel, live metrics. No root..",
+   "full_name": "PrivyXe/PocketHost",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-06",
+   "stars": 76,
+   "site_url": "https://privyxe.github.io/PocketHost/",
+   "site_title": null
+  },
+  {
+   "description": "中国历史可视化图谱：13 朝 133 帝・930 条生平时间线・213 个舆图事件・57 条行军航海路线・52 件疑案，叠上思想源流、诗词鉴赏、格物致知、神话异志四大板块，906 张原创工笔插画。演示平台↓↓↓",
+   "full_name": "zinging/chinese-history-atlas",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 63,
+   "site_url": "https://zinging.github.io/chinese-history-atlas/web/",
+   "site_title": null
+  },
+  {
+   "description": "机会与成长指南：升学、工作、科研、竞赛、技能与人生选择的现实参考手册。",
+   "full_name": "Sver0411/OpportunityHandbook",
+   "language": "Python",
+   "license": "NOASSERTION",
+   "pushed_at": "2026-11-30",
+   "stars": 61,
+   "site_url": "https://sver0411.github.io/OpportunityHandbook/",
+   "site_title": null
+  },
+  {
+   "description": "软考高级系统架构设计师刷题练习站：支持真题题库、记忆复习、错题重刷、收藏题、章节进度和进度 JSON 导入导出。",
+   "full_name": "Zhang-986/ruankao-architect-practice",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-02",
+   "stars": 59,
+   "site_url": "https://zhang-986.github.io/ruankao-architect-practice/",
+   "site_title": null
+  },
+  {
+   "description": "Personal Weblog with tools and guides for QMK keyboards. Home of the home row mods guide",
+   "full_name": "precondition/precondition.github.io",
+   "language": "CSS",
+   "license": "MIT",
+   "pushed_at": "2026-11-18",
+   "stars": 58,
+   "site_url": "https://precondition.github.io/",
+   "site_title": null
+  },
+  {
+   "description": "CSS-in-JS library, focused on semantics and runtime performance",
+   "full_name": "danieldelcore/trousers",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-10",
+   "stars": 299,
+   "site_url": "https://danieldelcore.github.io/trousers/docs",
+   "site_title": null
+  },
+  {
+   "description": "Creator, simulation reviewer, and portable player toolchain for binary-choice card narratives.",
+   "full_name": "Sisyphe42/ReignsAgent",
+   "language": "JavaScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-10",
+   "stars": 298,
+   "site_url": "https://reigns-agent-creator-web.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "The accessible HTML-Standard",
+   "full_name": "public-ui/kolibri",
+   "language": "TypeScript",
+   "license": "EUPL-1.2",
+   "pushed_at": "2026-12-11",
+   "stars": 292,
+   "site_url": "https://public-ui.github.io/",
+   "site_title": null
+  },
+  {
+   "description": "React bindings for Plaid Link",
+   "full_name": "plaid/react-plaid-link",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-01",
+   "stars": 292,
+   "site_url": "https://plaid.github.io/react-plaid-link",
+   "site_title": null
+  },
+  {
+   "description": "OVHcloud Control Panel",
+   "full_name": "ovh/manager",
+   "language": "TypeScript",
+   "license": "BSD-3-Clause",
+   "pushed_at": "2026-12-08",
+   "stars": 288,
+   "site_url": "https://ovh.github.io/manager/",
+   "site_title": null
+  },
+  {
+   "description": "A lightweight calendar heatmap react component built on SVG, customizable version of GitHub's contribution graph.",
+   "full_name": "uiwjs/react-heat-map",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-11-19",
+   "stars": 286,
+   "site_url": "https://uiwjs.github.io/react-heat-map",
+   "site_title": null
+  },
+  {
+   "description": "Full-stack multi-agent AI for motor claims adjudication on AWS: Bedrock, Strands agents, QLoRA, RAG, MCP, AgentCore memory, guardrails, human in the loop. React, FastAPI, CDK.",
+   "full_name": "anandapurva55/agentic-claims-adjudication-aws",
+   "language": "Python",
+   "license": "MIT",
+   "pushed_at": "2026-12-07",
+   "stars": 285,
+   "site_url": "https://anandapurva55.github.io/agentic-claims-adjudication-aws/",
+   "site_title": null
+  },
+  {
+   "description": "A free, open source, Vite, Typescript admin theme created using Ant Design 6",
+   "full_name": "design-sparx/antd-multipurpose-dashboard",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-10",
+   "stars": 281,
+   "site_url": "https://antd-multipurpose-dashboard.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "A Bootstrap 5 starter for Gatsby — fast, accessible, ready to fork.",
+   "full_name": "jaxx2104/gatsby-starter-bootstrap",
+   "language": "TypeScript",
+   "license": "0BSD",
+   "pushed_at": "2026-11-30",
+   "stars": 277,
+   "site_url": "https://gatstrap.netlify.app/",
+   "site_title": null
+  },
+  {
+   "description": "Sample todo app built with the React/ReactDOM framework.",
+   "full_name": "mdn/todo-react",
+   "language": "JavaScript",
+   "license": "MPL-2.0",
+   "pushed_at": "2026-12-05",
+   "stars": 276,
+   "site_url": "https://mdn.github.io/todo-react/",
+   "site_title": null
+  },
+  {
+   "description": "优派简历 OpResume - A free, open-source, local-first, privacy-focused resume builder. 免费开源简历制作工具，纯本地运行，保护隐私",
+   "full_name": "oopooa/opresume",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-10-22",
+   "stars": 272,
+   "site_url": "https://opresume.pages.dev/",
+   "site_title": null
+  },
+  {
+   "description": "Image Editor Component for React — crop, resize, filters, draw, text, shapes, stickers, frames, and an AI Assistant",
+   "full_name": "unlayer/react-image-editor",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-08",
+   "stars": 270,
+   "site_url": "https://react-image-editor-example.vercel.app/",
+   "site_title": null
+  },
+  {
+   "description": "Online Collaboration Excel",
+   "full_name": "nusr/excel",
+   "language": "TypeScript",
+   "license": "MIT",
+   "pushed_at": "2026-12-11",
+   "stars": 269,
+   "site_url": "https://nusr.github.io/excel",
+   "site_title": null
+  }
+ ]
 }

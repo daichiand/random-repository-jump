@@ -67,3 +67,44 @@ test("日付の表示", () => {
   assert.equal(formatDate("2025-04-01T10:00:00Z"), "2025年4月1日");
   assert.equal(formatDate("bad"), null);
 });
+
+test("公開サイトのURLは、認めたホスティング先のhttpsだけに整える", async () => {
+  const { normalizeSiteUrl, siteLabel } = await import("../site/picker.js");
+  const ok = {
+    "https://foo.github.io": "https://foo.github.io/",
+    "http://foo.github.io/bar/?utm=1#x": "https://foo.github.io/bar/",
+    "foo.pages.dev": "https://foo.pages.dev/",
+    " https://My-App.VERCEL.app/docs ": "https://my-app.vercel.app/docs",
+    "https://a.b.netlify.app/": "https://a.b.netlify.app/",
+  };
+  for (const [input, want] of Object.entries(ok)) assert.equal(normalizeSiteUrl(input), want, input);
+  const bad = [
+    "", null, 42, "https://github.io/", "https://example.com", "https://foo.github.io.evil.com/",
+    "https://evilgithub.io/", "javascript:alert(1)", "ftp://foo.github.io/", "https://user:pw@foo.github.io/",
+    "https://foo.github.io:8443/", "https://-x.github.io/", "https://foo bar.github.io/", "data:text/html,hi",
+    "https://xn--80ak6aa92e.github.io.evil/", `https://foo.github.io/${"a".repeat(250)}`,
+  ];
+  for (const input of bad) assert.equal(normalizeSiteUrl(input), null, String(input));
+  assert.equal(siteLabel("https://foo.github.io/"), "foo.github.io");
+  assert.equal(siteLabel("https://foo.github.io/bar/"), "foo.github.io/bar");
+});
+
+test("pool.json の sites は形の正しいものだけを残し、古い形式（sites なし）も読める", async () => {
+  const { normalizePool } = await import("../site/picker.js");
+  const base = { full_name: "a/b", description: "d", language: null, stars: 1, pushed_at: "2025-01-01", license: null };
+  const pool = normalizePool({
+    repos: [base],
+    sites: [
+      { ...base, site_url: "https://a.github.io/b/", site_title: " Hello " },
+      { ...base, site_url: "https://a.github.io/b/", site_title: "dup" },
+      { ...base, full_name: "c/d", site_url: "https://evil.example/" },
+      { ...base, full_name: "e/f", site_url: "http://e.github.io/" },
+      { ...base, full_name: "g/h", site_url: "https://g.pages.dev/", site_title: 5 },
+    ],
+  });
+  assert.deepEqual(pool.sites.map((s) => [s.full_name, s.site_url, s.site_title]), [
+    ["a/b", "https://a.github.io/b/", "Hello"],
+    ["g/h", "https://g.pages.dev/", null],
+  ]);
+  assert.deepEqual(normalizePool({ repos: [base] }).sites, []);
+});

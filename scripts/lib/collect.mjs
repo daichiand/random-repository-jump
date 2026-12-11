@@ -1,7 +1,8 @@
 // 候補一覧（pool.json）を作る処理の本体。
 // fetch とAPIのURLを差し替えられるようにしてあり、テストでは手元の偽APIに向ける。
 
-import { isValidFullName } from "../../site/picker.js";
+import { isValidFullName, normalizeSiteUrl } from "../../site/picker.js";
+import { checkSites } from "./sites.mjs";
 
 /** GitHubのレート制限に当たった。リセット時刻まで、もう呼ばない。 */
 export class RateLimitError extends Error {}
@@ -18,6 +19,8 @@ const DEFAULTS = {
   maxRepos: 1000, // pool.json に入れる最大件数
   maxCalls: 450, // 1回の実行で使うAPI呼び出しの上限
   descriptionMaxLength: 300,
+  siteTarget: 300, // 公開サイトの一覧に入れる最大件数
+  siteListBatches: 200, // 公開サイトを探すために追加で一覧を取る回数の上限
   random: Math.random,
   fetch: globalThis.fetch,
   log: () => {},
@@ -139,6 +142,7 @@ query($ids: [ID!]!) {
       isArchived
       isDisabled
       isLocked
+      homepageUrl
       stargazerCount
       pushedAt
       primaryLanguage { name }
@@ -167,6 +171,7 @@ function fromGraphql(n) {
     pushed_at: n.pushedAt,
     language: n.primaryLanguage ? n.primaryLanguage.name : null,
     license: n.licenseInfo ? licenseLabel(n.licenseInfo.spdxId, n.licenseInfo.name) : null,
+    homepage: n.homepageUrl || null,
   };
 }
 
@@ -183,6 +188,7 @@ function fromRest(r) {
     pushed_at: r.pushed_at,
     language: r.language,
     license: r.license ? licenseLabel(r.license.spdx_id, r.license.name) : null,
+    homepage: r.homepage || null,
   };
 }
 
@@ -207,7 +213,7 @@ async function fetchDetails(client, candidates, o, details) {
       if (!data || !data.data) o.log(`GraphQLが結果を返しませんでした: ${JSON.stringify(data && data.errors).slice(0, 200)}`);
       for (const n of nodes) if (n && n.nameWithOwner) details.push(fromGraphql(n));
     }
-    if (details.length > 0 || candidates.length === 0) return;
+    if (details.length > 0 || candidates.length === 0 || o.noRestFallback) return;
     // GraphQLで1件も取れなかったとき（IDの形式が通らない等）は、RESTで取れる分だけ取る
     o.log("GraphQLで詳細を取れなかったので、RESTで取れる分だけ取ります");
   }
@@ -238,11 +244,41 @@ function toPoolEntry(d, o) {
   };
 }
 
-/** 候補一覧を作って { generatedAt, repos, stats } を返す。 */
+/** 詳細を取ったものから、条件を満たすものだけを重複なしで返す。 */
+function keepPassing(details, filter, seen) {
+  const out = [];
+  for (const d of details) {
+    if (!filter.passesDetailStage(d) || !isValidFullName(d.full_name)) continue;
+    const key = d.full_name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(d);
+  }
+  return out;
+}
+
+function toSiteCandidate(d, o) {
+  const url = normalizeSiteUrl(d.homepage);
+  return url ? { ...toPoolEntry(d, o), site_url: url } : null;
+}
+
+/** 候補一覧を作って { generatedAt, repos, sites, stats } を返す。 */
 export async function buildPool(filter, opts = {}) {
   const o = { ...DEFAULTS, ...opts };
   const client = createClient(o);
-  const stats = { maxId: null, listed: 0, candidates: 0, detailed: 0, kept: 0, calls: 0, stoppedEarly: null };
+  const stats = {
+    maxId: null,
+    listed: 0,
+    candidates: 0,
+    detailed: 0,
+    kept: 0,
+    siteListed: 0,
+    siteCandidates: 0,
+    siteChecked: 0,
+    sites: 0,
+    calls: 0,
+    stoppedEarly: null,
+  };
   const candidates = new Map(); // full_name（小文字） → 一覧の項目
 
   try {
@@ -271,8 +307,8 @@ export async function buildPool(filter, opts = {}) {
 
   const details = []; // 途中で止まっても、それまでに取れた分は使う
   // GitHubのレート制限で止まったときは、リセットまで呼ばない決まりなので詳細は取らない。
-  const hitGithubLimit = stats.stoppedEarly && !(stats.stoppedEarly instanceof BudgetError);
-  if (!hitGithubLimit) {
+  const hitGithubLimit = () => stats.stoppedEarly && !(stats.stoppedEarly instanceof BudgetError);
+  if (!hitGithubLimit()) {
     try {
       await fetchDetails(client, picked, o, details);
     } catch (e) {
@@ -284,18 +320,71 @@ export async function buildPool(filter, opts = {}) {
   stats.detailed = details.length;
 
   const seen = new Set();
-  const repos = [];
-  for (const d of details) {
-    if (!filter.passesDetailStage(d) || !isValidFullName(d.full_name)) continue;
-    const key = d.full_name.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    repos.push(toPoolEntry(d, o));
-    if (repos.length >= o.maxRepos) break;
-  }
+  const passing = keepPassing(details, filter, seen);
+  const repos = passing.slice(0, o.maxRepos).map((d) => toPoolEntry(d, o));
   stats.kept = repos.length;
+
+  // --- 公開サイトの一覧 ---
+  // ホームページ欄に認めたホスティング先のURLがあるリポジトリを集め、実際に開けるものだけ残す。
+  const siteCandidates = new Map(); // site_url → 候補
+  const addSites = (list) => {
+    for (const d of list) {
+      const c = toSiteCandidate(d, o);
+      if (c && !siteCandidates.has(c.site_url)) siteCandidates.set(c.site_url, c);
+    }
+  };
+  addSites(passing);
+
+  // 開けないものが混ざる分を見込んで、目標の1.6倍まで候補を探す。
+  // 1件ずつRESTで詳細を取るのは呼び出しが多すぎるので、GraphQLが使えるときだけ追加で探す。
+  const siteWant = Math.ceil(o.siteTarget * 1.6);
+  if (o.siteTarget > 0 && o.token && stats.maxId && !hitGithubLimit()) {
+    const buffer = [];
+    const flush = async () => {
+      const got = [];
+      try {
+        await fetchDetails(client, buffer.splice(0), { ...o, noRestFallback: true }, got);
+      } finally {
+        addSites(keepPassing(got, filter, seen));
+      }
+    };
+    try {
+      for (let i = 0; i < o.siteListBatches && siteCandidates.size < siteWant; i++) {
+        const since = Math.floor(o.random() * Math.max(1, stats.maxId - 100));
+        const list = await listSince(client, since);
+        stats.siteListed += list.length;
+        for (const r of list) {
+          if (filter.passesListStage(r) && isValidFullName(r.full_name) && !seen.has(r.full_name.toLowerCase())) buffer.push(r);
+        }
+        if (buffer.length >= 100) await flush();
+      }
+      if (buffer.length > 0 && siteCandidates.size < siteWant) await flush();
+    } catch (e) {
+      if (!(e instanceof RateLimitError)) throw e;
+      stats.stoppedEarly = stats.stoppedEarly || e;
+      o.log(`公開サイト探しを途中で止めました: ${e.message}`);
+    }
+  }
+  stats.siteCandidates = siteCandidates.size;
+
+  const { alive, checked } = await checkSites(
+    shuffle([...siteCandidates.values()], o.random),
+    o.siteTarget,
+    o,
+    (c, r) => !filter.hasBannedWord(r.title) && !filter.hasBannedWord(r.url),
+  );
+  const siteSeen = new Set();
+  const sites = [];
+  for (const s of alive) {
+    if (siteSeen.has(s.site_url)) continue; // 転送の結果、同じURLに着いたもの
+    siteSeen.add(s.site_url);
+    sites.push(s);
+  }
+  stats.siteChecked = checked;
+  stats.sites = sites.length;
+
   if (stats.stoppedEarly) stats.stoppedEarly = stats.stoppedEarly.message;
   stats.calls = client.calls;
 
-  return { generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"), repos, stats };
+  return { generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"), repos, sites, stats };
 }

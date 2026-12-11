@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <title>ランダムリポジトリジャンプ</title>
-  <meta name="description" content="ボタンを押すと、GitHubの公開リポジトリが1つランダムに選ばれます。知らない誰かのリポジトリに出会うためのサイトです。">
+  <meta name="description" content="ボタンを押すと、GitHubの公開リポジトリや、リポジトリから公開されているサイトが1つランダムに選ばれます。知らない誰かの作ったものに出会うためのサイトです。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
@@ -17,6 +17,18 @@
       <h1>ランダムリポジトリジャンプ</h1>
       <p class="tagline">知らない誰かのリポジトリに出会う</p>
     </header>
+
+    <fieldset class="mode" id="mode">
+      <legend class="visually-hidden">飛ぶ先</legend>
+      <label class="mode-option">
+        <input type="radio" name="mode" value="repo" checked>
+        <span>リポジトリ</span>
+      </label>
+      <label class="mode-option">
+        <input type="radio" name="mode" value="site" id="mode-site">
+        <span>公開サイト</span>
+      </label>
+    </fieldset>
 
     <main class="stage">
       <!-- カード。最初は隠しておく -->
@@ -30,6 +42,11 @@
           <div data-field="pushed"><dt>最終更新</dt><dd></dd></div>
           <div data-field="license"><dt>ライセンス</dt><dd></dd></div>
         </dl>
+        <div class="card-site" id="card-site" hidden>
+          <p class="card-site-label">公開サイト</p>
+          <p class="card-site-url" id="card-site-url"></p>
+          <p class="card-site-title" id="card-site-title"></p>
+        </div>
         <p class="card-note" id="card-note" hidden></p>
       </article>
 
@@ -42,6 +59,7 @@
       <div class="actions">
         <div id="card-actions" class="card-actions" hidden>
           <a id="open" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHubで開く</a>
+          <a id="open-repo" class="btn btn-secondary btn-wide" target="_blank" rel="noopener noreferrer" hidden>リポジトリを見る</a>
           <button type="button" id="next" class="btn btn-secondary">次へ</button>
           <button type="button" id="share" class="btn btn-secondary">共有</button>
         </div>
@@ -57,6 +75,7 @@
     <footer class="footer">
       <p id="updated" class="updated"></p>
       <p>表示されるリポジトリの内容は各作者のもので、安全は保証しません。コードを実行する前には中身を確認してください。</p>
+      <p>公開サイトは各作者が置いた外部のサイトです。毎日開けることだけを確かめていて、中身は確認していません。</p>
       <p>GitHub, Inc. とは関係のない個人の非公式サービスです。</p>
     </footer>
   </div>

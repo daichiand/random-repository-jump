@@ -45,4 +45,4 @@ if (body.repos.length < minRepos) {
 await mkdir(dirname(out), { recursive: true });
 const json = JSON.stringify(body);
 await writeFile(out, json + "\n");
-console.log(`${body.repos.length} 件を ${out} に書き出しました（${(Buffer.byteLength(json) / 1024).toFixed(1)} KB）`);
+console.log(`リポジトリ ${body.repos.length} 件・公開サイト ${body.sites.length} 件を ${out} に書き出しました（${(Buffer.byteLength(json) / 1024).toFixed(1)} KB）`);

@@ -30,6 +30,13 @@ export function repoAt(k, maxId) {
   if (h % 5 === 1) description = "";
   if (h % 97 === 0) description = "free robux generator"; // 禁止語
   if (h % 89 === 0) description = "<img src=x onerror=alert(1)> test"; // HTMLとして解釈されないことの確認用
+  // ホームページ欄。認めたホスティング先・対象外のドメイン・空が混ざる
+  const hp = (h >>> 4) % 12;
+  let homepage = null;
+  if (hp === 0 || hp === 1) homepage = `https://${owner}.github.io/${name}/`;
+  else if (hp === 2) homepage = `${name}.pages.dev`;
+  else if (hp === 3) homepage = `http://${name}.netlify.app`;
+  else if (hp === 4) homepage = "https://example.com/project";
   return {
     id: k,
     node_id: `R_${Buffer.from(String(k)).toString("base64")}`,
@@ -44,7 +51,39 @@ export function repoAt(k, maxId) {
     language: LANGS[h % LANGS.length],
     pushed_at: new Date(Date.UTC(2015 + (h % 11), h % 12, 1 + (h % 28))).toISOString(),
     license: LICENSES[h % LICENSES.length],
+    homepage,
   };
+}
+
+/**
+ * テスト用の偽の「サイトを開く」関数。URLの中の番号で結果を変える。
+ * 0: 404、1: 独自ドメインへ転送、2: 同じサイト内で転送してから表示、3: 中身が空、4: 題名に禁止語、それ以外: 表示できる。
+ */
+export function mockSiteFetch(url) {
+  const k = Number((/repo-(\d+)/.exec(url) || [])[1] || 0);
+  const html = (title) =>
+    new Response(`<!doctype html><html><head><title>${title}</title></head><body><p>${"hello ".repeat(20)}</p></body></html>`, {
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  const u = new URL(url);
+  switch (k % 7) {
+    case 0:
+      return Promise.resolve(new Response("not found", { status: 404, headers: { "content-type": "text/html" } }));
+    case 1:
+      return Promise.resolve(new Response(null, { status: 301, headers: { location: "https://custom-domain.example/" } }));
+    case 2:
+      if (!u.pathname.endsWith("/moved/")) {
+        return Promise.resolve(new Response(null, { status: 302, headers: { location: `${u.pathname.replace(/\/$/, "")}/moved/` } }));
+      }
+      return Promise.resolve(html(`Moved site ${k} &amp; more`));
+    case 3:
+      return Promise.resolve(new Response("", { status: 200, headers: { "content-type": "text/html" } }));
+    case 4:
+      return Promise.resolve(html("free robux generator"));
+    default:
+      return Promise.resolve(html(`Site ${k}`));
+  }
 }
 
 export function startMockGitHub({ maxId = 50_000_000, rateLimitAfter = Infinity, graphqlBroken = false } = {}) {
@@ -105,6 +144,7 @@ export function startMockGitHub({ maxId = 50_000_000, rateLimitAfter = Infinity,
           pushedAt: r.pushed_at,
           primaryLanguage: r.language ? { name: r.language } : null,
           licenseInfo: r.license ? { spdxId: r.license.spdx_id, name: r.license.name } : null,
+          homepageUrl: r.homepage,
         };
       });
       return send(200, { data: { nodes } });

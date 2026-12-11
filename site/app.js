@@ -1,5 +1,5 @@
 // 画面の動き。GitHub APIは呼ばず、同じサイトに置いた pool.json だけを読む。
-import { normalizePool, Picker, githubUrl, isValidFullName, formatDate } from "./picker.js";
+import { normalizePool, Picker, githubUrl, isValidFullName, formatDate, normalizeSiteUrl, siteLabel } from "./picker.js";
 
 const $ = (id) => document.getElementById(id);
 const els = {
@@ -9,6 +9,11 @@ const els = {
   desc: $("card-desc"),
   meta: $("card-meta"),
   note: $("card-note"),
+  site: $("card-site"),
+  siteUrl: $("card-site-url"),
+  siteTitle: $("card-site-title"),
+  modeSite: $("mode-site"),
+  openRepo: $("open-repo"),
   error: $("error"),
   retry: $("retry"),
   cardActions: $("card-actions"),
@@ -24,8 +29,10 @@ const els = {
 const ANIMATION_MS = 250; // 押してからカードが出るまで0.3秒以内に収める
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-let picker = null;
-let current = null; // 表示中のリポジトリ
+const pickers = { repo: null, site: null };
+let mode = "repo"; // "repo": リポジトリへ飛ぶ / "site": 公開サイトへ飛ぶ
+let counts = { repos: 0, sites: 0, date: null };
+let current = null; // 表示中の項目
 let busy = false;
 let toastTimer = null;
 
@@ -59,11 +66,19 @@ function setMeta(field, value) {
   row.querySelector("dd").textContent = value == null ? "" : String(value);
 }
 
+const NOTES = {
+  nameOnly: "共有されたリポジトリです。今日の候補一覧にないため、名前だけを表示しています。",
+  siteNameOnly: "共有された公開サイトは今日の候補一覧にないため、リポジトリの名前だけを表示しています。",
+  site: "外部のサイトに移動します。開けることは毎日確かめていますが、中身は確認していません。",
+};
+
 /** カードに1件を出す。文字はすべて textContent で入れ、HTMLとしては解釈しない。 */
-function render(repo, { nameOnly = false } = {}) {
+function render(repo, { nameOnly = false, note = null } = {}) {
   const url = githubUrl(repo.full_name);
   if (!url) return;
-  current = repo;
+  // 公開サイトとして出すのは、一覧に入っていて形の正しいURLを持つものだけ
+  const siteUrl = repo.site_url && normalizeSiteUrl(repo.site_url) === repo.site_url ? repo.site_url : null;
+  current = { ...repo, kind: siteUrl ? "site" : "repo" };
   const [owner, name] = repo.full_name.split("/");
   els.owner.textContent = owner;
   els.name.textContent = name;
@@ -73,10 +88,28 @@ function render(repo, { nameOnly = false } = {}) {
   setMeta("stars", repo.stars == null ? null : repo.stars.toLocaleString("ja-JP"));
   setMeta("pushed", formatDate(repo.pushed_at));
   setMeta("license", repo.license);
-  els.note.hidden = !nameOnly;
-  els.note.textContent = nameOnly ? "共有されたリポジトリです。今日の候補一覧にないため、名前だけを表示しています。" : "";
-  els.open.href = url;
-  els.open.setAttribute("aria-label", `${repo.full_name} をGitHubで開く（新しいタブ）`);
+  const noteText = note || (nameOnly ? NOTES.nameOnly : siteUrl ? NOTES.site : "");
+  els.note.hidden = !noteText;
+  els.note.textContent = noteText;
+
+  els.site.hidden = !siteUrl;
+  els.openRepo.hidden = !siteUrl;
+  if (siteUrl) {
+    const label = siteLabel(siteUrl);
+    els.siteUrl.textContent = label;
+    els.siteTitle.textContent = repo.site_title || "";
+    els.siteTitle.hidden = !repo.site_title;
+    els.open.href = siteUrl;
+    els.open.textContent = "サイトを開く";
+    els.open.setAttribute("aria-label", `${label} を開く（外部サイト・新しいタブ）`);
+    els.openRepo.href = url;
+    els.openRepo.setAttribute("aria-label", `${repo.full_name} をGitHubで見る（新しいタブ）`);
+  } else {
+    els.open.href = url;
+    els.open.textContent = "GitHubで開く";
+    els.open.setAttribute("aria-label", `${repo.full_name} をGitHubで開く（新しいタブ）`);
+    els.openRepo.removeAttribute("href");
+  }
 
   els.card.hidden = false;
   els.cardActions.hidden = false;
@@ -87,6 +120,7 @@ function render(repo, { nameOnly = false } = {}) {
 }
 
 function pickAndShow() {
+  const picker = pickers[mode];
   if (!picker || busy) return;
   const repo = picker.next();
   if (!repo) return;
@@ -100,17 +134,18 @@ function pickAndShow() {
   }, wait);
 }
 
-function shareUrl(fullName) {
+function shareUrl(item) {
   const u = new URL(window.location.href);
   u.hash = "";
-  // 名前は英数字・ハイフン・ドット・下線と "/" だけなので、"/" をそのまま残して読みやすくする
-  u.search = `?r=${fullName}`;
+  // 名前は英数字・ハイフン・ドット・下線と "/" だけなので、"/" をそのまま残して読みやすくする。
+  // 公開サイトは ?s= で共有する。リンクにはサイトのURLを入れず、開いた側で今日の一覧から探す。
+  u.search = `?${item.kind === "site" ? "s" : "r"}=${item.full_name}`;
   return u.toString();
 }
 
 async function share() {
   if (!current) return;
-  const url = shareUrl(current.full_name);
+  const url = shareUrl(current);
   const title = `${current.full_name} | ランダムリポジトリジャンプ`;
   if (navigator.share) {
     try {
@@ -128,22 +163,65 @@ async function share() {
   }
 }
 
-/** ?r=owner/repo で来たときは、そのリポジトリを最初に出す。 */
+function nameOnlyRepo(fullName) {
+  return { full_name: fullName, description: "", language: null, stars: null, pushed_at: null, license: null };
+}
+
+/** ?r=owner/repo（リポジトリ）や ?s=owner/repo（公開サイト）で来たときは、その項目を最初に出す。 */
 function showSharedFromUrl() {
-  const r = new URLSearchParams(window.location.search).get("r");
-  if (!r) return false;
-  if (!isValidFullName(r)) {
+  const params = new URLSearchParams(window.location.search);
+  const s = params.get("s");
+  const r = params.get("r");
+  const value = s ?? r;
+  if (value == null) return false;
+  if (!isValidFullName(value)) {
     showToast("共有リンクの形式が正しくないため、無視しました");
     return false;
   }
-  const found = picker.find(r);
+  if (s != null) {
+    const found = pickers.site && pickers.site.find(value);
+    if (found) {
+      setMode("site", { reset: false });
+      pickers.site.remember(found.full_name);
+      render(found);
+    } else {
+      setMode("repo", { reset: false });
+      render(nameOnlyRepo(value), { note: NOTES.siteNameOnly });
+    }
+    return true;
+  }
+  setMode("repo", { reset: false });
+  const found = pickers.repo.find(value);
   if (found) {
-    picker.remember(found.full_name);
+    pickers.repo.remember(found.full_name);
     render(found);
   } else {
-    render({ full_name: r, description: "", language: null, stars: null, pushed_at: null, license: null }, { nameOnly: true });
+    render(nameOnlyRepo(value), { nameOnly: true });
   }
   return true;
+}
+
+function updateCounts() {
+  if (!counts.date) {
+    els.updated.textContent = "";
+    return;
+  }
+  const n = (x) => x.toLocaleString("ja-JP");
+  els.updated.textContent = `候補の一覧: ${counts.date}更新（リポジトリ ${n(counts.repos)}件・公開サイト ${n(counts.sites)}件）`;
+}
+
+/** 飛ぶ先を切り替える。表示中のカードは閉じて、ボタンからやり直す。 */
+function setMode(next, { reset = true } = {}) {
+  if (next === "site" && !pickers.site) next = "repo";
+  mode = next;
+  const radio = document.querySelector(`input[name="mode"][value="${next}"]`);
+  if (radio) radio.checked = true;
+  if (reset) {
+    current = null;
+    els.card.hidden = true;
+    els.cardActions.hidden = true;
+    els.jump.hidden = false;
+  }
 }
 
 async function load() {
@@ -153,9 +231,14 @@ async function load() {
     if (!res.ok) throw new Error(`status ${res.status}`);
     const pool = normalizePool(await res.json());
     if (pool.repos.length === 0) throw new Error("候補が0件です");
-    picker = new Picker(pool.repos);
-    const date = formatDate(pool.generatedAt);
-    els.updated.textContent = date ? `候補の一覧: ${date}更新（${pool.repos.length.toLocaleString("ja-JP")}件）` : "";
+    pickers.repo = new Picker(pool.repos);
+    pickers.site = pool.sites.length > 0 ? new Picker(pool.sites) : null;
+    // 公開サイトの一覧がまだない（古い pool.json）ときは選べないようにする
+    els.modeSite.disabled = !pickers.site;
+    els.modeSite.closest("label").title = pickers.site ? "" : "公開サイトの一覧は準備中です";
+    counts = { repos: pool.repos.length, sites: pool.sites.length, date: formatDate(pool.generatedAt) };
+    updateCounts();
+    if (mode === "site" && !pickers.site) setMode("repo");
     setReady();
     showSharedFromUrl();
   } catch (e) {
@@ -168,6 +251,11 @@ els.jump.addEventListener("click", pickAndShow);
 els.next.addEventListener("click", pickAndShow);
 els.share.addEventListener("click", share);
 els.retry.addEventListener("click", load);
+document.querySelectorAll('input[name="mode"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    if (radio.checked) setMode(radio.value);
+  });
+});
 
 // スペースキーで次へ。ボタンやリンクにフォーカスがあるときは、その要素の操作を優先する。
 document.addEventListener("keydown", (e) => {
