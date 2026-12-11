@@ -111,7 +111,7 @@ function shareUrl(fullName) {
 async function share() {
   if (!current) return;
   const url = shareUrl(current.full_name);
-  const title = `${current.full_name} | ランダムGitHubジャンプ`;
+  const title = `${current.full_name} | ランダムリポジトリジャンプ`;
   if (navigator.share) {
     try {
       await navigator.share({ title, url });
